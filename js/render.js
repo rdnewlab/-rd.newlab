@@ -686,6 +686,7 @@ function soNgayQua(v) {
   return (Date.now() - new Date(+m[1], +m[2] - 1, +m[3]).getTime()) / 864e5;
 }
 
+let _moRongVideo = false;
 function veVideo(vd) {
   vd = vd || {};
   const kenh = locLink(vd.kenh);
@@ -694,11 +695,12 @@ function veVideo(vd) {
   if (kenh) { nutKenh.href = kenh; nutKenh.classList.remove('an'); }
   else { nutKenh.classList.add('an'); }
 
-  // V5.1: danh sách lấy từ tab Video trên Sheet (+ video mới của kênh), đã xếp mới nhất lên đầu
-  const ds = Array.isArray(vd.ds) ? vd.ds.slice(0, 12) : [];
+  // V7.1: mặc định hiện đúng 2 hàng = 8 video (4×2) cho cân đối; >8 video có nút Xem thêm / Thu gọn
+  const tatCa = Array.isArray(vd.ds) ? vd.ds.filter(v => String(v.id || '').replace(/[^\w-]/g, '')) : [];
+  const GIOI_HAN = 8;
+  const ds = _moRongVideo ? tatCa : tatCa.slice(0, GIOI_HAN);
   $('#luoi-video').innerHTML = ds.map(v => {
     const id = String(v.id || '').replace(/[^\w-]/g, '');
-    if (!id) return '';
     const chuNgay = ngayVN(v.ngay);
     const moi = soNgayQua(v.ngay) <= 21;
     return `
@@ -714,7 +716,28 @@ function veVideo(vd) {
     </a>`;
   }).join('');
 
-  $('#video-trong').classList.toggle('an', ds.length > 0);
+  // Nút Xem thêm / Thu gọn video (nếu > 8 video)
+  let oNut = document.getElementById('video-xem-them-wrap');
+  if (!oNut && $('#luoi-video')) {
+    oNut = document.createElement('div');
+    oNut.id = 'video-xem-them-wrap';
+    oNut.className = 'video-them';
+    $('#luoi-video').insertAdjacentElement('afterend', oNut);
+  }
+  if (oNut) {
+    if (tatCa.length > GIOI_HAN) {
+      const conLai = tatCa.length - GIOI_HAN;
+      oNut.innerHTML = `<button type="button" class="nut nut--vien" id="nut-xem-them-video">${_moRongVideo ? 'Thu gọn về 2 hàng' : `Xem thêm ${conLai} video`}</button>`;
+      oNut.classList.remove('an');
+      const nut = document.getElementById('nut-xem-them-video');
+      if (nut) nut.onclick = () => { _moRongVideo = !_moRongVideo; veVideo(vd); };
+    } else {
+      oNut.innerHTML = '';
+      oNut.classList.add('an');
+    }
+  }
+
+  $('#video-trong').classList.toggle('an', tatCa.length > 0);
 }
 
 /* Nút "Video hướng dẫn" trong bài viết ứng dụng.

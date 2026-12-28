@@ -2770,3 +2770,26 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .hero-cd__ds { flex-wrap: wrap; max-width: 100%; }
   .hero-cd__xem { margin-left: auto; font-size: .82rem; white-space: nowrap; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   V7.1 — CÂN ĐỐI KHOẢNG CÁCH CÁC VÙNG & VIDEO 2 HÀNG
+   • Mọi .muc cùng nhịp padding-block đều nhau + ranh giới mảnh mờ 2 đầu
+   • Nút Xem thêm video căn giữa gọn gàng (≥44px)
+   ═══════════════════════════════════════════════════════════════ */
+#man-chu > .muc {
+  padding-block: clamp(3.2rem, 5.2vw, 4.4rem) !important;
+  position: relative;
+}
+#man-chu > .muc::before {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: min(1180px, 92%); height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .1), transparent);
+}
+:root[data-theme="light"] #man-chu > .muc::before {
+  background: linear-gradient(90deg, transparent, rgba(15, 23, 42, .12), transparent);
+}
+#man-chu > .muc .muc__dau { margin-bottom: 2rem; }
+.video-them {
+  display: flex; justify-content: center; margin-top: 1.5rem;
+}
+.video-them .nut { min-height: 44px; padding-inline: 1.4rem; }
