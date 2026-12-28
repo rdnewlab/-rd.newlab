@@ -2002,7 +2002,7 @@ button.nut--chinh { background-color: var(--nhan-1); }
 }
 @media (min-width: 1081px) {
   .luoi-ung-dung { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  #luoi-ung-dung .luoi-ung-dung--con { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #luoi-ung-dung .luoi-ung-dung--con { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   #luoi-ung-dung .luoi-ung-dung--hai { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 #luoi-ung-dung .luoi-ung-dung--mot { grid-template-columns: minmax(0, 1fr); }
