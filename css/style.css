@@ -179,7 +179,7 @@ h1, h2, h3 {
 :root[data-theme="light"] .ico-sang { display: none; }
 :root[data-theme="light"] .ico-toi  { display: block; }
 
-.nut-menu { display: none; flex-direction: column; gap: 4px; }
+.nut-menu { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 44px; height: 44px; }
 .nut-menu span { width: 17px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .2s, opacity .2s; }
 .nut-menu.dang-mo span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .nut-menu.dang-mo span:nth-child(2) { opacity: 0; }
@@ -542,6 +542,7 @@ h1, h2, h3 {
 .lien-ket-doc {
   font-size: var(--fs-nho); font-weight: var(--fw-dam); color: var(--nhan-1);
   display: inline-flex; align-items: center; gap: .4rem;
+  min-height: 44px; padding-block: .35rem;
 }
 .lien-ket-doc span { transition: transform .2s; }
 .lien-ket-doc:hover span { transform: translateX(4px); }
@@ -923,6 +924,7 @@ mark.noi-bat {
    trên một hàng ở màn hẹp — để nguyên là chữ gãy xuống hai dòng.   */
 @media (max-width: 920px) {
   .nut-menu { display: flex; }
+  .nut-icon { width: 44px; height: 44px; }
 
   /* Thanh điều hướng bị đưa ra khỏi dòng (position: fixed), nên không
      còn gì đẩy hai nút công cụ sang phải — phải tự đẩy bằng tay.     */
@@ -2602,4 +2604,15 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   .lw-the, .lw-ghim__muc { transition: none; }
   .lw-cho span { animation: none; }
+}
+/* Thanh cuộn tối màu đồng bộ + đệm cuối trang tránh cụm nút nổi che nút/chữ */
+:root[data-theme="dark"] .lw__muc-luc,
+:root[data-theme="dark"] .chum-dai__khung { scrollbar-color: rgba(255, 255, 255, .18) transparent; }
+:root[data-theme="dark"] .lw__muc-luc::-webkit-scrollbar,
+:root[data-theme="dark"] .chum-dai__khung::-webkit-scrollbar { width: 6px; height: 6px; }
+:root[data-theme="dark"] .lw__muc-luc::-webkit-scrollbar-thumb,
+:root[data-theme="dark"] .chum-dai__khung::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .18); border-radius: 99px; }
+.chan-trang { padding-bottom: 5.5rem; }
+@media (max-width: 640px) {
+  .gam-nut { height: 44px; padding: 0 .9rem; font-size: .86rem; }
 }

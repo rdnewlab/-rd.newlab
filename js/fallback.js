@@ -31,7 +31,7 @@ const NOI_DUNG_DU_PHONG = {
   "soLieu3So": "3",
   "soLieu3Nhan": "ngành đang phục vụ",
   "email": "rd.newlab@gmail.com",
-  "emailPhu": "softwarefull2023@gmail.com",
+  "emailPhu": "",
   "dienThoai": "0902 620 715",
   "dienThoaiPhu": "0943 156 780",
   "zalo": "https://zalo.me/0943156780",

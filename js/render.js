@@ -190,7 +190,7 @@ function veDaiMoRong(ds, nhom) {
   dai.classList.remove('an');
   const mot = (an) => ds.map(u => `
       <a class="chum-dai__o" href="#/ung-dung/${locHtml(u.id)}"${an ? ' tabindex="-1" aria-hidden="true"' : ''}>
-        <img src="${locLink(u.iconAnh)}" alt="" width="34" height="34" decoding="async" loading="lazy"
+        <img src="${locLink(u.iconAnh)}" alt="" width="34" height="34" decoding="async"
              onerror="this.style.visibility='hidden'">
         <span class="chum-dai__chu"><b>${locHtml(u.ten)}</b><small>${locHtml(u.phuDe || u.phienBan || '')}</small></span>
       </a>`).join('');
@@ -834,7 +834,7 @@ function veLienHe(cd) {
 /* Nút liên hệ NỔI ở góc phải màn hình — "Gọi ngay" + "Nhắn Zalo".
    Số gọi lấy từ CaiDat.soGoi (trống thì dùng dienThoai); Zalo lấy từ CaiDat.zalo.
    Ô nào trống thì ẩn đúng nút đó; trống cả hai thì ẩn hẳn cụm (đúng luật ô trống = ẩn). */
-/* Số điện thoại bị Google Sheet cắt mất số 0 đầu (0943156780 → 943156780)
+/* Số điện thoại bị Google Sheet cắt mất số 0 đầu (09… → 9…)
    → tự thêm lại, để nút Gọi ngay không bao giờ quay số sai. */
 function chuanSoDT(v) {
   const s = String(v == null ? '' : v).trim().replace(/\.0+$/, '');

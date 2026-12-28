@@ -60,8 +60,8 @@ function dinhTuyen() {
   // [V6] Màn Link web: #/link-web — trang riêng, trang chủ không hiện khối này
   const laLink = hash === '#/link-web';
   manLink.classList.toggle('an', !laLink);
-  if (theLink) theLink.classList.toggle('dang-xem', laLink);
   if (laLink) {
+    $$('.dh-link').forEach(a => a.classList.toggle('dang-xem', a === theLink));
     manChu.classList.add('an');
     manBai.classList.add('an');
     window.scrollTo(0, 0);
@@ -69,10 +69,12 @@ function dinhTuyen() {
     ThongKe.gui('doc_bai', 'link-web');
     return;
   }
+  if (theLink) theLink.classList.remove('dang-xem');
 
   // Màn bài viết chi tiết: #/ung-dung/<ma>
   const khop = hash.match(/^#\/ung-dung\/([\w-]+)$/);
   if (khop && veBaiViet(khop[1])) {
+    $$('.dh-link').forEach(a => a.classList.remove('dang-xem'));
     manChu.classList.add('an');
     manBai.classList.remove('an');
     window.scrollTo(0, 0);
@@ -647,6 +649,14 @@ async function khoiDong() {
   });
   document.getElementById('dieu-huong').addEventListener('click', (e) => {
     if (e.target.closest('a')) gapMenu(false);
+  });
+  document.getElementById('noi-dung-bai-viet').addEventListener('click', (e) => {
+    const a = e.target.closest('.bai-viet__muc-luc a');
+    if (!a) return;
+    e.preventDefault();
+    const id = (a.getAttribute('href') || '').replace(/^#/, '');
+    const dich = id && document.getElementById(id);
+    if (dich) dich.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   ganBoLocUngDung();
