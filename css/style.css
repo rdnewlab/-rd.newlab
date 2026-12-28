@@ -1899,10 +1899,22 @@ button.nut--chinh { background-color: var(--nhan-1); }
 
 /* Lưới con của mỗi nhóm.
    Dùng #luoi-ung-dung để THẮNG luật chia 6 cột cũ (cũ dùng :nth-child nên rất "nặng"). */
-#luoi-ung-dung .luoi-ung-dung--con { display: grid; gap: 1.4rem; }
+#luoi-ung-dung .luoi-ung-dung--con { display: grid; gap: 1.25rem; }
 @media (min-width: 1081px) {
+  #luoi-ung-dung .luoi-ung-dung--con { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  #luoi-ung-dung .luoi-ung-dung--con > * { grid-column: span 4; }
   #luoi-ung-dung .luoi-ung-dung--hai { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #luoi-ung-dung .luoi-ung-dung--hai > * { grid-column: auto; }
+  /* 4 hoặc 8 thẻ: 4 thẻ/hàng gọn đẹp */
+  #luoi-ung-dung .luoi-ung-dung--con[data-so="4"] > *,
+  #luoi-ung-dung .luoi-ung-dung--con[data-so="8"] > * { grid-column: span 3; }
+  /* 5 thẻ: hàng trên 3, hàng dưới 2 căn khít */
+  #luoi-ung-dung .luoi-ung-dung--con[data-so="5"] > :nth-child(n+4) { grid-column: span 6; }
+  /* 7 thẻ (Ứng dụng chính): hàng trên 4 thẻ gọn, hàng dưới 3 thẻ cân đối */
+  #luoi-ung-dung .luoi-ung-dung--con[data-so="7"] > :nth-child(-n+4) { grid-column: span 3; }
+  #luoi-ung-dung .luoi-ung-dung--con[data-so="7"] > :nth-child(n+5) { grid-column: span 4; }
+  /* 10 thẻ: 4 + 3 + 3 */
+  #luoi-ung-dung .luoi-ung-dung--con[data-so="10"] > :nth-child(-n+4) { grid-column: span 3; }
 }
 #luoi-ung-dung .luoi-ung-dung--mot { grid-template-columns: minmax(0, 1fr); }
 #luoi-ung-dung .luoi-ung-dung--mot > * { grid-column: 1 / -1; }
@@ -2407,6 +2419,13 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media (min-width: 1081px) {
   #luoi-ung-dung .luoi-ung-dung--gon { grid-template-columns: repeat(var(--so-cot, 4), minmax(0, 1fr)); }
   #luoi-ung-dung .luoi-ung-dung--gon > * { grid-column: auto; }
+  #luoi-ung-dung .luoi-ung-dung--gon.luoi-ung-dung--cuon {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1.1rem; padding-bottom: .75rem;
+    scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .25) transparent;
+  }
+  #luoi-ung-dung .luoi-ung-dung--gon.luoi-ung-dung--cuon > * {
+    flex: 0 0 calc((100% - 3.3rem) / 4); scroll-snap-align: start;
+  }
 }
 @media (min-width: 641px) and (max-width: 1080px) {
   #luoi-ung-dung .luoi-ung-dung--gon { grid-template-columns: repeat(2, minmax(0, 1fr)); }

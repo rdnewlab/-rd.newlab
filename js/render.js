@@ -427,7 +427,7 @@ function veUngDung(ds, nhomLoc) {
   const cd = DU_LIEU.caiDat || {};
   const maMR = String(cd.nhomMoRong || '').trim();
   const nhomMR = dsNhom.find(n => n.ma === maMR);
-  const kieuLuoi = (n) => n === 1 ? ' luoi-ung-dung--mot' : (n % 3 === 1 ? ' luoi-ung-dung--hai' : '');
+  const kieuLuoi = (n) => n === 1 ? ' luoi-ung-dung--mot' : (n === 2 ? ' luoi-ung-dung--hai' : '');
 
   /* V5.1 — xem "Tất cả": 2 khu rõ ràng thay vì 5–6 nhóm lắt nhắt.
        ① Ứng dụng chính (mỗi thẻ có nhãn nhóm nhỏ) — theo cột ThuTu
@@ -448,12 +448,12 @@ function veUngDung(ds, nhomLoc) {
       (chinh.length ? `
       <section class="nhom-ud nhom-ud--chinh" data-nhom="chinh" style="--tt:0">
         ${dau('⭐', cd.udChinhTieuDe || 'Ứng dụng chính', chinh.length, cd.udChinhMoTa)}
-        <div class="luoi-ung-dung luoi-ung-dung--con${kieuLuoi(chinh.length)}">${chinh.map(theUngDung).join('')}</div>
+        <div class="luoi-ung-dung luoi-ung-dung--con${kieuLuoi(chinh.length)}" data-so="${chinh.length}">${chinh.map(theUngDung).join('')}</div>
       </section>` : '') +
       (moRong.length ? `
       <section class="nhom-ud nhom-ud--mo-rong" data-nhom="${locHtml(maMR)}" style="--tt:1">
         ${dau(nhomMR.icon, nhomMR.ten, moRong.length, nhomMR.moTa)}
-        <div class="luoi-ung-dung luoi-ung-dung--con luoi-ung-dung--gon" style="--so-cot:${Math.min(4, moRong.length)}">${moRong.map(theUngDungGon).join('')}</div>
+        <div class="luoi-ung-dung luoi-ung-dung--con luoi-ung-dung--gon${moRong.length > 4 ? ' luoi-ung-dung--cuon' : ''}" style="--so-cot:${Math.min(4, moRong.length)}" data-so="${moRong.length}">${moRong.map(theUngDungGon).join('')}</div>
       </section>` : '') +
       veTheDichVu(cd);
     return;
