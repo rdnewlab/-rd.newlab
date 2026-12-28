@@ -668,6 +668,7 @@ async function khoiDong() {
   ganDenAnh();          // đèn xem ảnh poster phóng to (V4)
   ganChumIcon();        // chùm biểu tượng dắt theo con trỏ (V4)
   ganDaiPoster();       // dải poster có nút trượt và chấm chỉ vị trí (V4.5)
+  ganBangChuyenUngDung(); // băng chuyền 1 hàng có nút < > và tự chạy vòng (V6.5)
   ganDocThemNds();      // nút "đọc thêm" của khối Người đứng sau (V4.8)
 
   // Thống kê: ghi nhận lượt vào web và bắt các nút tải
@@ -697,6 +698,60 @@ async function khoiDong() {
       tatThanhTai();
     }
   }
+}
+
+/* ═══════════ KHỐI: BĂNG CHUYỀN ỨNG DỤNG (1 HÀNG CÓ < > + TỰ CHẠY VÒNG) ═══════════ */
+let _bcTimers = [];
+function ganBangChuyenUngDung() {
+  const khoiTao = () => {
+    _bcTimers.forEach(t => clearInterval(t));
+    _bcTimers = [];
+    $$('.ud-bang-chuyen').forEach(bc => {
+      const khung = bc.querySelector('.ud-bc__khung');
+      const ray   = bc.querySelector('.ud-bc__ray');
+      const nutL  = bc.querySelector('.ud-bc__lui');
+      const nutT  = bc.querySelector('.ud-bc__toi');
+      if (!khung || !ray) return;
+
+      const buoc = () => {
+        const the = ray.querySelector('.the-ud');
+        const gap = parseFloat(getComputedStyle(ray).gap) || 20;
+        return the ? the.getBoundingClientRect().width + gap : khung.clientWidth * 0.8;
+      };
+      const cuon = (chieu) => {
+        const toiDa = khung.scrollWidth - khung.clientWidth;
+        if (toiDa <= 4) return;
+        const b = buoc();
+        if (chieu > 0) {
+          if (khung.scrollLeft >= toiDa - 8) khung.scrollTo({ left: 0, behavior: 'smooth' });
+          else khung.scrollTo({ left: Math.min(toiDa, khung.scrollLeft + b), behavior: 'smooth' });
+        } else {
+          if (khung.scrollLeft <= 8) khung.scrollTo({ left: toiDa, behavior: 'smooth' });
+          else khung.scrollTo({ left: Math.max(0, khung.scrollLeft - b), behavior: 'smooth' });
+        }
+      };
+
+      if (nutL) nutL.onclick = () => cuon(-1);
+      if (nutT) nutT.onclick = () => cuon(1);
+
+      let tamDung = false;
+      bc.addEventListener('mouseenter', () => { tamDung = true; });
+      bc.addEventListener('mouseleave', () => { tamDung = false; });
+      bc.addEventListener('touchstart', () => { tamDung = true; }, { passive: true });
+      bc.addEventListener('touchend',   () => { setTimeout(() => { tamDung = false; }, 3500); }, { passive: true });
+
+      const nhip = Number(bc.dataset.tuChay) || 4500;
+      const timer = setInterval(() => {
+        if (tamDung || document.hidden) return;
+        const rect = bc.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+        cuon(1);
+      }, nhip);
+      _bcTimers.push(timer);
+    });
+  };
+  document.addEventListener('bangChuyenUngDungMoi', khoiTao);
+  khoiTao();
 }
 
 document.addEventListener('DOMContentLoaded', khoiDong);

@@ -2635,3 +2635,85 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 640px) {
   .gam-nut { height: 44px; padding: 0 .9rem; font-size: .86rem; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   V6.5 — BĂNG CHUYỀN ỨNG DỤNG 1 HÀNG (3 APP CHÍNH · 4 APP HỖ TRỢ)
+   Chiều cao gọn, mọi thẻ bằng nhau 100%, nút ‹ › + tự chạy vòng.
+   ═══════════════════════════════════════════════════════════════ */
+.ud-bang-chuyen { position: relative; }
+.ud-bc__khung {
+  overflow-x: auto; overflow-y: hidden;
+  scroll-behavior: smooth; scroll-snap-type: x mandatory;
+  padding: 6px 2px 14px;
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .22) transparent;
+}
+.ud-bc__khung::-webkit-scrollbar { height: 6px; }
+.ud-bc__khung::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .22); border-radius: 99px; }
+:root[data-theme="light"] .ud-bc__khung { scrollbar-color: rgba(15, 23, 42, .22) transparent; }
+:root[data-theme="light"] .ud-bc__khung::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, .22); }
+
+#luoi-ung-dung .ud-bc__ray {
+  display: flex !important; flex-wrap: nowrap; align-items: stretch;
+  gap: 1.2rem;
+}
+#luoi-ung-dung .ud-bc__ray > .the-ud {
+  grid-column: auto !important;
+  height: auto !important;
+  align-self: stretch;
+  display: flex; flex-direction: column;
+  scroll-snap-align: start;
+}
+#luoi-ung-dung .ud-bc__ray > .the-ud .the-ud__than {
+  flex: 1 1 auto; display: flex; flex-direction: column;
+}
+
+/* Desktop: Ứng dụng chính 3 thẻ/khung · Hỗ trợ & mở rộng 4 thẻ/khung */
+@media (min-width: 1081px) {
+  .ud-bang-chuyen[data-hien="3"] .ud-bc__ray > .the-ud { flex: 0 0 calc((100% - 2.4rem) / 3); }
+  .ud-bang-chuyen[data-hien="4"] .ud-bc__ray > .the-ud { flex: 0 0 calc((100% - 3.6rem) / 4); }
+}
+@media (min-width: 641px) and (max-width: 1080px) {
+  .ud-bang-chuyen .ud-bc__ray > .the-ud { flex: 0 0 calc((100% - 1.2rem) / 2); }
+}
+@media (max-width: 640px) {
+  .ud-bang-chuyen .ud-bc__ray > .the-ud { flex: 0 0 84%; }
+}
+
+/* Ứng dụng chính gọn chiều cao hơn, nút nằm thẳng hàng 1 tầng */
+.ud-bc__ray--chinh .the-ud__anh { aspect-ratio: 16 / 9; }
+.ud-bc__ray--chinh .the-ud__than { padding: .95rem 1.15rem 1rem; }
+.ud-bc__ray--chinh .the-ud__tom-tat {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  margin-top: .5rem;
+}
+.ud-bc__ray--chinh .the-ud__diem { margin-top: .55rem; gap: .22rem; font-size: .82rem; }
+.ud-bc__ray--chinh .the-ud__diem li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.the-ud__chan--chinh {
+  margin-top: auto; padding-top: .8rem;
+  flex-direction: column; align-items: stretch; gap: .45rem;
+}
+.the-ud__chan--chinh .lien-ket-doc { align-self: flex-start; min-height: 36px; padding-block: .15rem; }
+
+/* Nút ‹ › hai bên băng chuyền */
+.ud-bc__nut {
+  position: absolute; top: 44%; transform: translateY(-50%); z-index: 6;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--vien-dam);
+  background: rgba(10, 18, 27, .82); color: #F8FAFC;
+  backdrop-filter: blur(8px);
+  display: grid; place-items: center;
+  font-size: 1.65rem; line-height: 1; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+  transition: transform .18s, border-color .18s, background .18s;
+}
+:root[data-theme="light"] .ud-bc__nut {
+  background: rgba(255, 255, 255, .92); color: #0F172A;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, .15);
+}
+.ud-bc__lui { left: -14px; }
+.ud-bc__toi { right: -14px; }
+.ud-bc__nut:hover { border-color: var(--nhan-1); color: var(--nhan-1); transform: translateY(-50%) scale(1.06); }
+@media (max-width: 1240px) {
+  .ud-bc__lui { left: 6px; }
+  .ud-bc__toi { right: 6px; }
+}

@@ -398,10 +398,9 @@ function theUngDung(u) {
         <p class="the-ud__tom-tat">${dinhDang(u.tomTat)}</p>
         <ul class="the-ud__diem">${diem}</ul>
 
-        <div class="the-ud__chan">
+        <div class="the-ud__chan the-ud__chan--chinh">
+          <div class="the-ud__nut">${nutMoApp(u, 'nho')}${nutTaiApp(u, 'nho')}</div>
           <a class="lien-ket-doc" href="#/ung-dung/${locHtml(u.id)}">Đọc bài viết <span aria-hidden="true">→</span></a>
-          ${nutMoApp(u, 'nho')}
-          ${nutTaiApp(u, 'nho')}
         </div>
       </div>
     </article>`;
@@ -443,19 +442,32 @@ function veUngDung(ds, nhomLoc) {
           ${moTa ? `<p class="nhom-ud__mo-ta">${dinhDang(moTa)}</p>` : ''}
         </div>
       </header>`;
+    const bocBangChuyen = (noiDung, soHien, nhipMs, themLop) => `
+      <div class="ud-bang-chuyen" data-hien="${soHien}" data-tu-chay="${nhipMs}">
+        <button type="button" class="ud-bc__nut ud-bc__lui" aria-label="Xem ứng dụng trước">‹</button>
+        <div class="ud-bc__khung">
+          <div class="luoi-ung-dung luoi-ung-dung--con ud-bc__ray${themLop ? ' ' + themLop : ''}">${noiDung}</div>
+        </div>
+        <button type="button" class="ud-bc__nut ud-bc__toi" aria-label="Xem ứng dụng tiếp theo">›</button>
+      </div>`;
     o.classList.add('luoi-ung-dung--nhom');
     o.innerHTML =
       (chinh.length ? `
       <section class="nhom-ud nhom-ud--chinh" data-nhom="chinh" style="--tt:0">
         ${dau('⭐', cd.udChinhTieuDe || 'Ứng dụng chính', chinh.length, cd.udChinhMoTa)}
-        <div class="luoi-ung-dung luoi-ung-dung--con${kieuLuoi(chinh.length)}" data-so="${chinh.length}">${chinh.map(theUngDung).join('')}</div>
+        ${chinh.length > 3
+          ? bocBangChuyen(chinh.map(theUngDung).join(''), 3, 4500, 'ud-bc__ray--chinh')
+          : `<div class="luoi-ung-dung luoi-ung-dung--con${kieuLuoi(chinh.length)}" data-so="${chinh.length}">${chinh.map(theUngDung).join('')}</div>`}
       </section>` : '') +
       (moRong.length ? `
       <section class="nhom-ud nhom-ud--mo-rong" data-nhom="${locHtml(maMR)}" style="--tt:1">
         ${dau(nhomMR.icon, nhomMR.ten, moRong.length, nhomMR.moTa)}
-        <div class="luoi-ung-dung luoi-ung-dung--con luoi-ung-dung--gon${moRong.length > 4 ? ' luoi-ung-dung--cuon' : ''}" style="--so-cot:${Math.min(4, moRong.length)}" data-so="${moRong.length}">${moRong.map(theUngDungGon).join('')}</div>
+        ${moRong.length > 4
+          ? bocBangChuyen(moRong.map(theUngDungGon).join(''), 4, 5200, 'luoi-ung-dung--gon ud-bc__ray--gon')
+          : `<div class="luoi-ung-dung luoi-ung-dung--con luoi-ung-dung--gon" style="--so-cot:${Math.min(4, moRong.length)}" data-so="${moRong.length}">${moRong.map(theUngDungGon).join('')}</div>`}
       </section>` : '') +
       veTheDichVu(cd);
+    document.dispatchEvent(new CustomEvent('bangChuyenUngDungMoi'));
     return;
   }
 
