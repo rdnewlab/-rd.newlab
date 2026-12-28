@@ -697,17 +697,22 @@ async function khoiDong() {
   }
 }
 
-/* ═══════════ KHỐI: BĂNG CHUYỀN ỨNG DỤNG (1 HÀNG CÓ < > + TỰ CHẠY VÒNG) ═══════════ */
+/* ═══════════ KHỐI: BĂNG CHUYỀN ỨNG DỤNG (PHƯƠNG ÁN B: CHẤM VỊ TRÍ · PHƯƠNG ÁN A: TRÔI ÊM 60FPS) ═══════════ */
 let _bcTimers = [];
+let _bcRafs = [];
 function ganBangChuyenUngDung() {
   const khoiTao = () => {
     _bcTimers.forEach(t => clearInterval(t));
     _bcTimers = [];
+    _bcRafs.forEach(id => cancelAnimationFrame(id));
+    _bcRafs = [];
+
     $$('.ud-bang-chuyen').forEach(bc => {
       const khung = bc.querySelector('.ud-bc__khung');
       const ray   = bc.querySelector('.ud-bc__ray');
       const nutL  = bc.querySelector('.ud-bc__lui');
       const nutT  = bc.querySelector('.ud-bc__toi');
+      const kieu  = bc.dataset.kieu || 'cham';
       if (!khung || !ray) return;
 
       const buoc = () => {
@@ -715,6 +720,98 @@ function ganBangChuyenUngDung() {
         const gap = parseFloat(getComputedStyle(ray).gap) || 20;
         return the ? the.getBoundingClientRect().width + gap : khung.clientWidth * 0.8;
       };
+
+      let tamDung = false;
+      bc.addEventListener('mouseenter', () => { tamDung = true; });
+      bc.addEventListener('mouseleave', () => { tamDung = false; });
+      bc.addEventListener('touchstart', () => { tamDung = true; }, { passive: true });
+      bc.addEventListener('touchend',   () => { setTimeout(() => { tamDung = false; }, 3500); }, { passive: true });
+
+      if (kieu === 'troi') {
+        // Phương án A: trôi êm liên tục 60FPS không giật (nhân đôi danh sách 1 lần để vòng vô tận)
+        if (!ray.dataset.nhanDoi) {
+          const goc = Array.from(ray.children);
+          goc.forEach(el => {
+            const banSao = el.cloneNode(true);
+            banSao.setAttribute('aria-hidden', 'true');
+            banSao.querySelectorAll('a, button').forEach(a => a.setAttribute('tabindex', '-1'));
+            ray.appendChild(banSao);
+          });
+          ray.dataset.nhanDoi = '1';
+        }
+        khung.style.scrollBehavior = 'auto';
+        khung.style.scrollSnapType = 'none';
+
+        let pos = khung.scrollLeft;
+        const nuaRong = () => (ray.scrollWidth + (parseFloat(getComputedStyle(ray).gap) || 19)) / 2;
+
+        if (nutL) nutL.onclick = () => {
+          tamDung = true;
+          const b = buoc();
+          pos = pos - b;
+          if (pos < 0) pos += nuaRong();
+          khung.scrollTo({ left: pos, behavior: 'smooth' });
+          setTimeout(() => { pos = khung.scrollLeft; tamDung = false; }, 650);
+        };
+        if (nutT) nutT.onclick = () => {
+          tamDung = true;
+          const b = buoc();
+          pos = pos + b;
+          const n = nuaRong();
+          if (pos >= n) pos -= n;
+          khung.scrollTo({ left: pos, behavior: 'smooth' });
+          setTimeout(() => { pos = khung.scrollLeft; tamDung = false; }, 650);
+        };
+
+        const chay = () => {
+          const rect = bc.getBoundingClientRect();
+          if (!tamDung && !document.hidden && rect.bottom > 0 && rect.top < window.innerHeight) {
+            const n = nuaRong();
+            if (n > khung.clientWidth + 4) {
+              pos += 0.45;
+              if (pos >= n) pos -= n;
+              khung.scrollLeft = pos;
+            }
+          } else {
+            pos = khung.scrollLeft;
+          }
+          const id = requestAnimationFrame(chay);
+          _bcRafs.push(id);
+        };
+        _bcRafs.push(requestAnimationFrame(chay));
+        return;
+      }
+
+      // Phương án B: trượt từng thẻ mượt + hàng chấm chỉ vị trí
+      const oCham = bc.querySelector('.ud-bc__cham');
+      const tongThe = ray.querySelectorAll('.the-ud').length;
+      const soHien = () => window.innerWidth >= 1081 ? (Number(bc.dataset.hien) || 3) : (window.innerWidth >= 641 ? 2 : 1);
+      const soMoc = () => Math.max(1, tongThe - soHien() + 1);
+
+      const capNhatCham = () => {
+        if (!oCham) return;
+        const b = buoc();
+        const idx = b > 0 ? Math.min(soMoc() - 1, Math.max(0, Math.round(khung.scrollLeft / b))) : 0;
+        oCham.querySelectorAll('.ud-bc__dot').forEach((d, i) => d.classList.toggle('dang-chon', i === idx));
+      };
+
+      const veCham = () => {
+        if (!oCham) return;
+        const m = soMoc();
+        oCham.innerHTML = Array.from({ length: m }, (_, i) =>
+          `<button type="button" class="ud-bc__dot${i === 0 ? ' dang-chon' : ''}" data-moc="${i}" aria-label="Vị trí ${i + 1}"></button>`
+        ).join('');
+        oCham.onclick = (e) => {
+          const dot = e.target.closest('.ud-bc__dot');
+          if (!dot) return;
+          const idx = Number(dot.dataset.moc) || 0;
+          khung.scrollTo({ left: idx * buoc(), behavior: 'smooth' });
+        };
+      };
+      veCham();
+      khung.addEventListener('scroll', capNhatCham, { passive: true });
+      window.addEventListener('resize', veCham, { passive: true });
+
       const cuon = (chieu) => {
         const toiDa = khung.scrollWidth - khung.clientWidth;
         if (toiDa <= 4) return;
@@ -730,12 +827,6 @@ function ganBangChuyenUngDung() {
 
       if (nutL) nutL.onclick = () => cuon(-1);
       if (nutT) nutT.onclick = () => cuon(1);
-
-      let tamDung = false;
-      bc.addEventListener('mouseenter', () => { tamDung = true; });
-      bc.addEventListener('mouseleave', () => { tamDung = false; });
-      bc.addEventListener('touchstart', () => { tamDung = true; }, { passive: true });
-      bc.addEventListener('touchend',   () => { setTimeout(() => { tamDung = false; }, 3500); }, { passive: true });
 
       const nhip = Number(bc.dataset.tuChay) || 4500;
       const timer = setInterval(() => {

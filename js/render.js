@@ -442,13 +442,14 @@ function veUngDung(ds, nhomLoc) {
           ${moTa ? `<p class="nhom-ud__mo-ta">${dinhDang(moTa)}</p>` : ''}
         </div>
       </header>`;
-    const bocBangChuyen = (noiDung, soHien, nhipMs, themLop) => `
-      <div class="ud-bang-chuyen" data-hien="${soHien}" data-tu-chay="${nhipMs}">
+    const bocBangChuyen = (noiDung, soHien, nhipMs, themLop, kieu) => `
+      <div class="ud-bang-chuyen ud-bang-chuyen--${kieu}" data-hien="${soHien}" data-tu-chay="${nhipMs}" data-kieu="${kieu}">
         <button type="button" class="ud-bc__nut ud-bc__lui" aria-label="Xem ứng dụng trước">‹</button>
         <div class="ud-bc__khung">
           <div class="luoi-ung-dung luoi-ung-dung--con ud-bc__ray${themLop ? ' ' + themLop : ''}">${noiDung}</div>
         </div>
         <button type="button" class="ud-bc__nut ud-bc__toi" aria-label="Xem ứng dụng tiếp theo">›</button>
+        ${kieu === 'cham' ? '<div class="ud-bc__cham" role="tablist" aria-label="Vị trí ứng dụng"></div>' : ''}
       </div>`;
     o.classList.add('luoi-ung-dung--nhom');
     o.innerHTML =
@@ -456,14 +457,14 @@ function veUngDung(ds, nhomLoc) {
       <section class="nhom-ud nhom-ud--chinh" data-nhom="chinh" style="--tt:0">
         ${dau('⭐', cd.udChinhTieuDe || 'Ứng dụng chính', chinh.length, cd.udChinhMoTa)}
         ${chinh.length > 3
-          ? bocBangChuyen(chinh.map(theUngDung).join(''), 3, 4500, 'ud-bc__ray--chinh')
+          ? bocBangChuyen(chinh.map(theUngDung).join(''), 3, 4500, 'ud-bc__ray--chinh', 'cham')
           : `<div class="luoi-ung-dung luoi-ung-dung--con${kieuLuoi(chinh.length)}" data-so="${chinh.length}">${chinh.map(theUngDung).join('')}</div>`}
       </section>` : '') +
       (moRong.length ? `
       <section class="nhom-ud nhom-ud--mo-rong" data-nhom="${locHtml(maMR)}" style="--tt:1">
         ${dau(nhomMR.icon, nhomMR.ten, moRong.length, nhomMR.moTa)}
         ${moRong.length > 4
-          ? bocBangChuyen(moRong.map(theUngDungGon).join(''), 4, 5200, 'luoi-ung-dung--gon ud-bc__ray--gon')
+          ? bocBangChuyen(moRong.map(theUngDungGon).join(''), 4, 5200, 'luoi-ung-dung--gon ud-bc__ray--gon', 'troi')
           : `<div class="luoi-ung-dung luoi-ung-dung--con luoi-ung-dung--gon" style="--so-cot:${Math.min(4, moRong.length)}" data-so="${moRong.length}">${moRong.map(theUngDungGon).join('')}</div>`}
       </section>` : '') +
       veTheDichVu(cd);

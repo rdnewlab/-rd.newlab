@@ -2699,3 +2699,62 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .ud-bc__lui { left: 6px; }
   .ud-bc__toi { right: 6px; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   V6.8 — NÂNG CẤP HIỆU ỨNG & THẨM MỸ CHUYÊN NGHIỆP
+   • Hàng chấm vị trí dưới Ứng dụng chính + dải mờ 2 mép
+   • Cụm nút nổi góc phải thu gọn thành dock tròn trên Desktop (rê chuột bung chữ)
+   • Viền sáng chuyển động khi rê chuột lên thẻ ứng dụng
+   ═══════════════════════════════════════════════════════════════ */
+.ud-bang-chuyen--troi .ud-bc__khung {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+  scrollbar-width: none;
+}
+.ud-bang-chuyen--troi .ud-bc__khung::-webkit-scrollbar { display: none; }
+
+.ud-bc__cham {
+  display: flex; justify-content: center; align-items: center; gap: .45rem;
+  margin-top: .55rem;
+}
+.ud-bc__dot {
+  width: 8px; height: 8px; padding: 0; border: none; border-radius: 999px;
+  background: var(--vien-dam); cursor: pointer;
+  transition: width .24s var(--do-mo), background .24s;
+}
+.ud-bc__dot.dang-chon {
+  width: 26px; background: var(--v5-grad);
+  box-shadow: 0 0 12px rgba(34, 211, 238, .45);
+}
+
+/* Hiệu ứng viền sáng nổi bật khi rê chuột vào thẻ ứng dụng */
+@media (hover: hover) and (pointer: fine) {
+  .the-ud::before { background-size: 200% 200%; }
+  .the-ud:hover::before { animation: v68-vien-chay 3s linear infinite; opacity: 1; }
+}
+@keyframes v68-vien-chay {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Thu gọn cụm nút nổi góc phải trên Desktop: gọn thành nút tròn 46px, rê chuột bung chữ */
+@media (min-width: 761px) and (hover: hover) {
+  .gam-lien-he { gap: .5rem; }
+  .gam-nut {
+    height: 46px; padding: 0 10px; gap: 0;
+    max-width: 46px; overflow: hidden; justify-content: center;
+    transition: max-width .28s var(--do-mo), padding .28s var(--do-mo), gap .22s, transform .18s, box-shadow .18s;
+  }
+  .gam-nut > span:not(.gam-nut__ico) {
+    max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap;
+    transition: max-width .28s var(--do-mo), opacity .2s;
+  }
+  .gam-nut:hover, .gam-nut:focus-visible {
+    max-width: 190px; padding: 0 1.05rem; gap: .55rem;
+  }
+  .gam-nut:hover > span:not(.gam-nut__ico),
+  .gam-nut:focus-visible > span:not(.gam-nut__ico) {
+    max-width: 130px; opacity: 1;
+  }
+}
