@@ -24,7 +24,7 @@ const NOI_DUNG_DU_PHONG = {
   "heroTomTat": "Phần mềm bán sẵn bắt nhà máy uốn theo nó. Tôi làm ngược lại: xuống tận nơi, ngồi cùng người trực tiếp làm — thủ kho, trưởng ca, kiểm nghiệm viên — rồi viết đúng thứ họ cần, chạy khớp quy trình họ đang chạy. **Bạn cứ mô tả bằng lời, không cần biết kỹ thuật; phần còn lại để tôi lo.** Các ứng dụng nối nhau qua Google Sheet, Drive và Apps Script — ==không cần mua máy chủ==, chi phí rất nhẹ, chỉ từ khoảng **100 nghìn đồng**. Những ứng dụng dưới đây đều lớn lên theo cách đó, và đang chạy thật mỗi ngày trong nhà máy.",
   "ctaChinh": "Xem các ứng dụng",
   "ctaPhu": "Thư viện tài liệu",
-  "soLieu1So": "10",
+  "soLieu1So": 12,
   "soLieu1Nhan": "ứng dụng đã xây dựng",
   "soLieu2So": "120",
   "soLieu2Nhan": "phân hệ nghiệp vụ",
@@ -386,21 +386,59 @@ const NOI_DUNG_DU_PHONG = {
   {
    "id": "auto-family",
    "ten": "Auto Family",
-   "phienBan": "V3",
+   "phienBan": "V4.6",
    "nhom": "morong",
    "icon": "🏡",
    "iconAnh": "images/icon/auto-family.png",
-   "phuDe": "Việc nhà · thực đơn · đi chợ · thu chi — cả nhà chung một app",
+   "phuDe": "Việc nhà · thực đơn · thu chi · trợ lý AI — cả nhà chung một app",
    "anh": "images/bia/auto-family.webp",
    "poster": "images/poster/auto-family-1.webp|images/poster/auto-family-2.webp|images/poster/auto-family-3.webp|images/poster/auto-family-4.webp",
-   "tomTat": "Ứng dụng quản lý gia đình gói trong 11 màn: việc nhà, giao việc, thực đơn, đi chợ, thu – chi, đề xuất & bỏ phiếu, lịch & ghi nhớ. Mỗi người trong nhà **một tài khoản, một mã PIN**, bố mẹ phân quyền tới từng màn — con chỉ thấy phần của con, không thấy tiền. Thực đơn nối sang đi chợ, đi chợ mua xong thành phiếu chi, việc nhà làm xong tự cộng sao đổi quà. **Trợ lý AI trả lời từ chính dữ liệu nhà mình.** Dữ liệu đồng bộ mọi máy qua Google Sheet của chính gia đình — ==không cần máy chủ==; chạy trên điện thoại như một app và cả bản Windows.",
-   "diemChinh": "Mỗi người một mã PIN, phân quyền 13 vùng × Xem · Thêm-Sửa · Duyệt|Việc nhà một chạm: tự cộng sao, đổi quà, bảng vinh danh tuần|Thực đơn tuần → danh sách đi chợ → phiếu chi, so với hạn mức|Thu – chi nhiều ví, khoản định kỳ tự nhắc hạn|Trợ lý AI hỏi bằng lời, trả lời từ dữ liệu nhà mình, tôn trọng phân quyền|Gửi link cho cả nhà: chạm tên + nhập PIN là vào, đồng bộ 15 giây",
+   "tomTat": "Ứng dụng quản lý gia đình thế hệ V4: việc nhà, giao việc Kanban, thực đơn tuần, đi chợ, thu – chi nhiều ví, nhắn tin nội bộ, thông báo đẩy và lịch chung. Mỗi người trong nhà **một tài khoản, một mã PIN**, bố mẹ phân quyền tới từng màn — con chỉ thấy phần của con, không thấy tiền. **Trợ lý AI gia đình** trả lời ngay từ chính dữ liệu nhà mình. Cài ra màn hình chính iPhone/Android như app gốc, đồng bộ qua Google Sheet riêng của gia đình — ==không cần máy chủ==.",
+   "diemChinh": "Mỗi người một mã PIN, phân quyền 13 vùng × Xem · Thêm-Sửa · Duyệt|Việc nhà một chạm: tự cộng sao, đổi quà, bảng vinh danh tuần|Thực đơn tuần → danh sách đi chợ → phiếu chi tự động|Thu – chi nhiều ví, khoản định kỳ tự nhắc trước hạn|Trợ lý AI gia đình + nhắn tin nội bộ + thông báo đẩy PWA|1 mã mời AFK kết nối cả nhà trong 10 giây, chạy mọi thiết bị",
    "trangThai": "Đang triển khai",
    "mauNhan": "cam",
    "linkTai": "https://drive.google.com/drive/folders/1ko_Ur2GV_8pVi8RThwAaZgH0-zd12MNG",
    "chuThichTai": "Miễn phí 7 ngày · điện thoại + Windows",
    "linkVideo": "",
    "linkMo": "https://rdnewlab-family.web.app"
+  },
+  {
+   "id": "auto-catalogue",
+   "ten": "Auto Catalogue",
+   "phienBan": "V4.0",
+   "nhom": "kinhdoanh",
+   "icon": "📘",
+   "iconAnh": "images/icon/auto-catalogue.png",
+   "phuDe": "E-Catalogue nội bộ · thiết kế sản phẩm 6 bước · sảnh họp QR LAN",
+   "anh": "images/bia/auto-catalogue.webp",
+   "poster": "images/poster/auto-catalogue-1.webp|images/poster/auto-catalogue-2.webp|images/poster/auto-catalogue-3.webp|images/poster/auto-catalogue-4.webp",
+   "tomTat": "Phần mềm E-Catalogue chuyên nghiệp dành riêng cho nhà máy gia công thực phẩm, mỹ phẩm, dược phẩm (OEM/ODM) khi tiếp khách hoặc họp trực tuyến. Gom trọn **146+ sản phẩm mẫu**, dây chuyền – chứng nhận GMP/ISO, quy trình **thiết kế sản phẩm 6 bước** (công thức + bao bì Vector 2D cấp 1–2–3 + phụ kiện) và **biên bản họp đồng bộ 2 máy qua 1 mã QR**. Tích hợp khoá Wi-Fi công ty, chống tải dữ liệu ra ngoài và xuất PDF A4/Excel trong 1 giây.",
+   "diemChinh": "Danh mục 4 ngành (146+ SP), so sánh Maquet ↔ Thực tế, song ngữ VI/EN|Thiết kế SP 6 bước: chọn nền công thức, vẽ bao bì 2D 3 cấp, gắn phụ kiện|Sảnh chờ khách Online + 1 mã QR duy nhất, auto-save biên bản họp 550ms|In Catalogue PDF A4, Standee QR A5/A4 và Nhập/Xuất Excel kiểm chặt số liệu|Khoá Wi-Fi công ty (kiểm mỗi 20s), chống F12/Ctrl+S, ghi nhật ký Admin|Đồng bộ 13 Tab Google Sheet, khởi động 0ms từ dữ liệu đệm + bản EXE LAN",
+   "trangThai": "Đã triển khai",
+   "mauNhan": "xanh",
+   "linkTai": "",
+   "chuThichTai": "Bản dùng thử web · 146 SP mẫu",
+   "linkVideo": "",
+   "linkMo": "https://rdnewlab-catalogue.web.app"
+  },
+  {
+   "id": "auto-english",
+   "ten": "Auto English",
+   "phienBan": "V3.0",
+   "nhom": "morong",
+   "icon": "🎧",
+   "iconAnh": "images/icon/auto-english.png",
+   "phuDe": "Học tiếng Anh thực chiến: Lộ trình Viết · 4 Kỹ năng · 50 Video từ vựng",
+   "anh": "images/bia/auto-english.webp",
+   "poster": "images/poster/auto-english-1.webp|images/poster/auto-english-2.webp|images/poster/auto-english-3.webp|images/poster/auto-english-4.webp",
+   "tomTat": "Ứng dụng học tiếng Anh theo 3 lộ trình song song: **Lộ trình Viết** (dựng câu từ nền tảng đến nâng cao), **Lộ trình 4 Kỹ năng** (nghe chép chính tả + đọc sách WebP tự căn trang), và **50 bài Từ vựng qua Video** (nhớ từ bằng âm thanh tương tự). Toàn bộ Audio & TTS phát siêu nhanh qua Cloudflare R2, tự đồng bộ tiến độ học lên đám mây sau 15 giây để đổi từ máy tính sang điện thoại không bị đứt mạch.",
+   "diemChinh": "3 lộ trình học song song: Viết · 4 Kỹ năng · Từ vựng qua Video|Mở đúng trang sách WebP sắc nét kèm trình phát Audio 0.75x–1.5x|Nghe chép chính tả (Dictation) soi lỗi sai từng từ ngay lập tức|50 bài video nhớ từ bằng âm thanh tương tự & hình ảnh sinh động|Tự động đồng bộ tiến độ đám mây sau 15s, học tiếp trên mọi thiết bị|Mở sẵn 3 bài học thử đầu mỗi lộ trình trên web không cần cài đặt",
+   "trangThai": "Đã triển khai",
+   "mauNhan": "tim",
+   "linkTai": "",
+   "chuThichTai": "Học thử trực tiếp trên web (3 bài/lộ trình)",
+   "linkVideo": "",
+   "linkMo": "https://rdnewlab-english.web.app"
   }
  ],
  "taiLieu": [
@@ -854,12 +892,6 @@ const NOI_DUNG_DU_PHONG = {
    "noiDung": "Cắm thẻ nhớ vào máy, Windows hiện một hộp thoại: \"Bạn cần format ổ E: trước khi dùng\" — và chỉ có đúng một nút để bấm. Người dùng bấm, rồi mất sạch ảnh cưới, video, dữ liệu camera. Sự thật là phần lớn những chiếc thẻ ấy **không hỏng dữ liệu**, chỉ hỏng *mục lục* — cái bảng nhỏ ở đầu thẻ ghi tệp nào nằm ở ô nhớ nào. Format nghĩa là viết một mục lục mới, rỗng. Dữ liệu cũ vẫn còn đó nhưng không ai tìm lại được nữa. Mất dữ liệu xảy ra do cái bấm chuột, chứ không phải do thẻ hỏng."
   },
   {
-   "maApp": "auto-family",
-   "thuTu": 1,
-   "tieuDe": "Vì sao một gia đình cũng cần một phần mềm",
-   "noiDung": "Việc trong nhà không ít hơn việc ở xưởng: ai nấu bữa nào, tuần này mua gì, tháng này chi bao nhiêu, con đã làm bài chưa, lịch tiêm của bé ra sao. Phần lớn gia đình giữ những thứ đó trong đầu người mẹ, vài nhóm Zalo và một cuốn sổ. Auto Family gom tất cả về một chỗ, và quan trọng hơn: **mỗi người trong nhà cùng nhìn một bức tranh** — không ai phải hỏi lại \"hôm nay nhà mình cần làm gì\"."
-  },
-  {
    "maApp": "auto-rd",
    "thuTu": 2,
    "tieuDe": "Mười bốn phân hệ, một dòng số liệu duy nhất",
@@ -912,12 +944,6 @@ const NOI_DUNG_DU_PHONG = {
    "thuTu": 2,
    "tieuDe": "Bốn bậc màu — biết hậu quả trước khi bấm",
    "noiDung": "Mỗi nút trong Auto Fix Card mang một nhãn màu ở dòng đầu, nhìn màu là biết hậu quả. 🟢 **Xanh — SOI**: chỉ đọc, không ghi gì xuống thẻ, bấm bao nhiêu lần cũng được. 🟡 **Cam — CỨU**: có ghi xuống thẻ nhưng giữ nguyên dữ liệu, và app chép vùng cũ ra tệp trước khi ghi. 🔴 **Đỏ — DỰNG LẠI**: mất hết dữ liệu, phải gõ tay chữ XOA mới chạy. ⛔ **Đen — PHỤC HỒI SÂU**: ghi đè từng ô nhớ, rất lâu, chỉ dùng khi hết cách. Không công cụ nào khác nói trước cho người dùng biết bấm cái nào là mất dữ liệu."
-  },
-  {
-   "maApp": "auto-family",
-   "thuTu": 2,
-   "tieuDe": "Mỗi người một tài khoản, bố mẹ quyết ai thấy gì",
-   "noiDung": "Mỗi thành viên có tài khoản và mã PIN riêng. Bố mẹ thuộc nhóm chủ, mở ma trận phân quyền 13 vùng để bật tắt từng quyền **Xem · Thêm-Sửa · Duyệt** cho con cái, người lớn khác hoặc từng người. Tắt quyền xem một màn thì màn đó biến mất khỏi menu, thông báo và cả Trợ lý AI — máy chủ cũng không gửi dữ liệu đó về máy của người không được xem. Con không thấy số tiền, nhưng vẫn ghi được việc nhà của mình và gửi đề xuất."
   },
   {
    "maApp": "auto-rd",
@@ -974,12 +1000,6 @@ const NOI_DUNG_DU_PHONG = {
    "noiDung": "Người ta hay làm bừa: format, không được thì cài phần mềm lạ, rồi thẻ hỏng nặng hơn. Auto Fix Card đi đúng thứ tự qua **16 mức sửa chữa**, từ nhẹ nhất tới nặng nhất. Trong đó **7 mức giữ nguyên dữ liệu** — chạy xong dữ liệu vẫn còn. Có 7 lớp an toàn chống xoá nhầm. Còn nếu thẻ hỏng chip thật, app nói thẳng: cái này không cứu được — khỏi mất thêm thời gian."
   },
   {
-   "maApp": "auto-family",
-   "thuTu": 3,
-   "tieuDe": "Việc nhà biến thành trò chơi có điểm",
-   "noiDung": "Con bấm một chạm \"đã rửa bát\", bố mẹ xác nhận, sao tự cộng. Sao đổi được quà do bố mẹ đặt, cuối tuần có bảng vinh danh. Việc lớn hơn thì giao kiểu bảng Kanban: hạn chót, sao thưởng, nghiệm thu bằng ảnh chụp. Mọi con số thống kê chỉ tính việc đã được xác nhận, nên không có chuyện \"khai khống\" lấy sao."
-  },
-  {
    "maApp": "auto-rd",
    "thuTu": 4,
    "tieuDe": "Chỗ dễ sai nhất vẫn là đơn vị",
@@ -1032,12 +1052,6 @@ const NOI_DUNG_DU_PHONG = {
    "thuTu": 4,
    "tieuDe": "Chẩn đoán một nút",
    "noiDung": "Nút đầu tiên luôn là 🩺 CHẨN ĐOÁN THẺ: app tự đọc thẻ rồi chỉ đúng việc cần làm tiếp theo, người không biết gì cũng biết bước sau. Muốn nhìn tận nơi có Xem sâu cấu trúc thẻ (MBR, boot sector, bảng FAT), Nhận diện thiết bị (hãng, số hiệu, VID/PID, firmware — tra được thẻ giả nhãn), Theo dõi kết nối 60 giây để bắt đúng ca thẻ lúc nhận lúc không, và Hỏi thẳng chip bằng lệnh gửi xuống tận con chip. Tất cả đều thuộc nhóm 🟢 SOI — an toàn tuyệt đối."
-  },
-  {
-   "maApp": "auto-family",
-   "thuTu": 4,
-   "tieuDe": "Thực đơn – đi chợ – thu chi nối liền một mạch",
-   "noiDung": "Lên thực đơn ba bữa cho cả tuần (có gợi ý món và cảnh báo dị ứng), app tự gom nguyên liệu thành danh sách đi chợ, tìm không dấu. Mua xong đánh dấu là thành phiếu chi, so ngay với hạn mức từng hạng mục. Thu – chi chia nhiều ví, có khoản định kỳ (điện, nước, học phí) tự nhắc trước hạn trên lịch chung của cả nhà."
   },
   {
    "maApp": "auto-rd",
@@ -1094,12 +1108,6 @@ const NOI_DUNG_DU_PHONG = {
    "noiDung": "Thợ sửa máy tính và cửa hàng điện thoại — khách mang thẻ hỏng tới mỗi tuần, có app này thì trả lời được trong vài phút: cứu được hay không. Thợ lắp camera giám sát — thẻ camera ghi suốt ngày đêm, tháo ra là Windows đòi format dù thẻ còn tốt. Thợ ảnh, quay phim — biết thẻ sắp hỏng trước khi nó hỏng giữa buổi chụp. Người mua thẻ trên mạng — thẻ giả dung lượng ghi 512 GB nhưng thật chỉ 32 GB. Và văn phòng, trường học không có người IT."
   },
   {
-   "maApp": "auto-family",
-   "thuTu": 5,
-   "tieuDe": "Trợ lý AI đọc đúng dữ liệu nhà mình",
-   "noiDung": "Hỏi bằng lời bình thường — \"tháng này nhà mình chi ăn uống bao nhiêu?\", \"tuần sau ai có lịch gì?\" — Trợ lý AI trả lời từ chính dữ liệu của gia đình và kho tài liệu riêng trên Google Drive, đúng theo quyền của người đang hỏi. Khoá AI cất trên máy chủ của gia đình, người nhà dùng được mà không phải dán khoá; trên bản dùng thử, câu hỏi đi qua máy chủ rd.newlab nên trang web không chứa khoá nào."
-  },
-  {
    "maApp": "auto-rd",
    "thuTu": 6,
    "tieuDe": "Từ công thức tới bộ hồ sơ nộp được",
@@ -1152,12 +1160,6 @@ const NOI_DUNG_DU_PHONG = {
    "thuTu": 6,
    "tieuDe": "Nhỏ, nhanh, nói thật",
    "noiDung": "Bản chạy chỉ **763 KB** — nhỏ hơn một tấm ảnh chụp bằng điện thoại, bật lên trong 0,5 giây, không phải cài thêm gì, chép vào USB chạy thẳng. Trong app có sẵn 13 bài hướng dẫn tiếng Việt, không cần tra mạng. Mỗi lần dựng bản, 559 phép thử tự động chạy lại toàn bộ. Dùng thử đầy đủ mọi tính năng trong 7 ngày."
-  },
-  {
-   "maApp": "auto-family",
-   "thuTu": 6,
-   "tieuDe": "Dữ liệu ở Google Sheet của chính gia đình",
-   "noiDung": "Không có máy chủ trung gian giữ dữ liệu: cả nhà đồng bộ qua một Google Sheet do chính gia đình sở hữu, có chống spam và giới hạn ghi. Bố dựng Sheet một lần, thêm nhanh cả nhà, rồi gửi link — người nhận chạm vào tên mình, nhập PIN là vào, không phải dán mã gì. Mất mạng vẫn dùng được, có mạng lại tự đồng bộ; cài ra màn hình điện thoại như một app, kèm bản Windows."
   },
   {
    "maApp": "auto-rd",
@@ -1236,6 +1238,102 @@ const NOI_DUNG_DU_PHONG = {
    "thuTu": 9,
    "tieuDe": "Kho phải có sơ đồ, không chỉ có con số",
    "noiDung": "Thủ kho không tìm hàng bằng con số tồn, họ tìm bằng mắt và bằng trí nhớ vị trí. Vì vậy bản V7 thêm sơ đồ kho: khai các dãy kệ rồi kéo – thả từng lô vào đúng ô của nó, gõ một mã lô là ra ngay vị trí, hạn dùng và toàn bộ lịch sử nhập xuất. Có một luật tôi đặt ra và giữ chặt khi làm phần này: sơ đồ không bao giờ được báo nhiều hơn tồn thật. Thà sơ đồ hiển thị thiếu một lô chưa kịp xếp chỗ, còn hơn để người ta ra kho lấy một thứ mà trên giấy có nhưng trong kệ không có."
+  },
+  {
+   "maApp": "auto-family",
+   "thuTu": 1,
+   "tieuDe": "Vì sao một gia đình hiện đại cũng cần phần mềm riêng?",
+   "noiDung": "Việc trong nhà thực ra không hề ít hơn việc ở xưởng: hôm nay nấu món gì, tháng này chi tiêu vượt mức ở khoản nào, con đã hoàn thành bài tập chưa, lịch tiêm phòng hay họp phụ huynh ra sao. Phần lớn gia đình giữ tất cả trong đầu người mẹ, vài nhóm chat trôi tin và những ghi chú rời rạc. **Auto Family V4** gom mọi thứ về một nơi gọn gàng, để mỗi thành viên cùng nhìn một bức tranh chung — không ai phải hỏi lại \"hôm nay nhà mình cần làm gì\"."
+  },
+  {
+   "maApp": "auto-family",
+   "thuTu": 2,
+   "tieuDe": "Mỗi người một mã PIN — Bố mẹ quyết ai thấy gì",
+   "noiDung": "Mỗi thành viên có hồ sơ và mã PIN riêng. Bố mẹ ở nhóm chủ gia đình có toàn quyền bật/tắt trên ma trận phân quyền 13 vùng (**Xem · Thêm-Sửa · Duyệt**). Tắt quyền xem mục Thu – Chi với tài khoản của con thì màn hình đó biến mất hoàn toàn khỏi menu, thông báo và cả Trợ lý AI — máy chủ cũng không gửi số liệu tài chính về thiết bị của bé. Con vẫn tự xem lịch học, nhận việc nhà và gửi đề xuất bình thường."
+  },
+  {
+   "maApp": "auto-family",
+   "thuTu": 3,
+   "tieuDe": "Biến việc nhà thành trò chơi tích sao đổi quà",
+   "noiDung": "Thay vì nhắc đi nhắc lại, con bấm một chạm báo \"đã hoàn thành\", bố mẹ duyệt là hệ thống tự cộng sao. Sao tích luỹ dùng để đổi phần thưởng do bố mẹ thiết lập sẵn, cuối tuần có bảng vinh danh tạo động lực. Những việc lớn hơn có thể giao theo dạng thẻ công việc có hạn chót và nghiệm thu bằng ảnh chụp — mọi con số thống kê đều dựa trên việc đã được duyệt."
+  },
+  {
+   "maApp": "auto-family",
+   "thuTu": 4,
+   "tieuDe": "Thực đơn – Đi chợ – Thu chi nối liền một mạch",
+   "noiDung": "Lên thực đơn 3 bữa cho cả tuần (có gợi ý món và cảnh báo dị ứng), app tự gom nguyên liệu thành danh sách đi chợ thông minh. Đi chợ xong chỉ cần đánh dấu là hệ thống tự tạo phiếu chi tương ứng, đối chiếu ngay với hạn mức ngân sách từng hạng mục. Thu – chi hỗ trợ nhiều ví và nhắc các khoản định kỳ (điện, nước, học phí) trước ngày đến hạn."
+  },
+  {
+   "maApp": "auto-family",
+   "thuTu": 5,
+   "tieuDe": "Trợ lý AI V4 đọc đúng dữ liệu nhà mình & nhắn tin nội bộ",
+   "noiDung": "Ở bản V4, bạn có thể hỏi Trợ lý AI bằng ngôn ngữ tự nhiên như: *\"tuần này nhà mình còn lịch nào?\"* hay *\"tháng này chi ăn uống hết bao nhiêu?\"* — AI trả lời dựa trên chính dữ liệu thật của gia đình và tôn trọng tuyệt đối phân quyền của người đang hỏi. Ngoài ra, V4 bổ sung **tin nhắn nội bộ** và **thông báo đẩy (Push Notification)** trực tiếp trên điện thoại để cả nhà không bỏ lỡ việc quan trọng."
+  },
+  {
+   "maApp": "auto-family",
+   "thuTu": 6,
+   "tieuDe": "Dữ liệu nằm tại Google Sheet của gia đình — Kết nối bằng 1 mã mời",
+   "noiDung": "Không qua máy chủ trung gian giữ dữ liệu riêng tư: toàn bộ dữ liệu nằm trên Google Sheet của chính gia đình bạn. Chủ nhà chỉ cần tạo 1 **mã mời kết nối (AFK)** gửi cho người thân — người nhận mở link trên iPhone/Android, chạm vào tên mình và nhập PIN là vào thẳng nhà, có thể cài ra màn hình chính như app gốc. Khi mất mạng vẫn xem và ghi tạm được, có mạng sẽ tự đồng bộ lại."
+  },
+  {
+   "maApp": "auto-catalogue",
+   "thuTu": 1,
+   "tieuDe": "Nỗi khổ khi tiếp khách OEM/ODM bằng file PDF và PowerPoint rời rạc",
+   "noiDung": "Khi khách hàng tới nhà máy hoặc họp online, nhân viên kinh doanh thường phải mở cùng lúc hàng chục file: file PDF giới thiệu công ty, thư mục ảnh sản phẩm, bảng Excel bao bì, rồi lại ghi biên bản cuộc họp ra Word. Khách hỏi một mã sản phẩm tương tự hoặc muốn đổi kiểu chai/hộp từ 30ml sang 50ml là cuộc họp bị khựng lại để tìm file. **Auto Catalogue V4** sinh ra để biến toàn bộ buổi tiếp khách đó thành **một trải nghiệm tương tác trực tiếp ngay trên màn hình**."
+  },
+  {
+   "maApp": "auto-catalogue",
+   "thuTu": 2,
+   "tieuDe": "146+ sản phẩm đa ngành — Song ngữ Anh/Việt chỉ một chạm",
+   "noiDung": "Kho dữ liệu mẫu được tổ chức khoa học theo 4 ngành (Thực phẩm bảo vệ sức khoẻ, Mỹ phẩm, Dược phẩm, Hoá phẩm). Khách có thể lọc nhanh theo dạng bào chế, công dụng, so sánh trực quan giữa **bản thiết kế Maquet và ảnh thành phẩm thực tế**, hoặc chuyển đổi giao diện **song ngữ Việt – Anh** ngay lập tức khi tiếp đối tác nước ngoài. Mọi mục khách quan tâm đều có thể thêm vào *Giỏ trao đổi* để tổng hợp báo giá cuối buổi."
+  },
+  {
+   "maApp": "auto-catalogue",
+   "thuTu": 3,
+   "tieuDe": "Thiết kế sản phẩm 6 bước ngay tại bàn họp với sơ đồ Vector 2D",
+   "noiDung": "Điểm ăn tiền nhất của Auto Catalogue V4 là Tab **4. Thiết kế SP**. Thay vì nói chay, Sales và khách hàng cùng đi qua 6 bước trực quan: chọn nhóm công thức nền → định lượng quy cách → chọn bao bì cấp 1 (chai, lọ, tuýp) → bao bì cấp 2 (hộp giấy) → bao bì cấp 3 (thùng carton) → tự động gợi ý phụ kiện đi kèm (muỗng, màng co, tem nhãn). Hệ thống tự động **vẽ sơ đồ Vector 2D** tương ứng và nút *Lưu & Gửi* luôn sẵn sàng ở mọi bước."
+  },
+  {
+   "maApp": "auto-catalogue",
+   "thuTu": 4,
+   "tieuDe": "1 Mã QR duy nhất — Sảnh chờ khách Online đồng bộ biên bản real-time",
+   "noiDung": "Trên bàn họp chỉ cần đặt đúng 1 Standee QR (app hỗ trợ in sẵn chuẩn A5/A4). Khách quét mã bằng điện thoại là vào Sảnh chờ; nhân viên Sales bấm *Nhận phòng* là hai máy đồng bộ với nhau theo thời gian thực (polling 12s). Mọi yêu cầu sửa công thức, chọn bao bì hay ghi chú trong buổi họp được **tự động lưu sau mỗi 550ms** thành Biên bản họp chính thức, khoá chỉnh sửa ngay khi hai bên chốt và xuất PDF A4 ký xác nhận."
+  },
+  {
+   "maApp": "auto-catalogue",
+   "thuTu": 5,
+   "tieuDe": "Bảo mật Wi-Fi công ty & Quản trị 13 Tab Google Sheet",
+   "noiDung": "Catalog sản phẩm và công thức nền là tài sản sống còn của nhà máy gia công. Auto Catalogue V4 tích hợp lớp bảo vệ **khoá IP Wi-Fi công ty** (kiểm tra ngầm mỗi 20 giây — khách rời khỏi mạng công ty sẽ tự khoá xem), chặn phím tắt `F12/Ctrl+S` trên bản Desktop EXE và ghi nhật ký khi có người nhập sai mật khẩu Admin. Toàn bộ nội dung quản trị gọn trên **13 Tab Google Sheet**, nhập/xuất Excel có kiểm tra chặt số liệu."
+  },
+  {
+   "maApp": "auto-english",
+   "thuTu": 1,
+   "tieuDe": "Học nhiều app nhưng vẫn ngại viết và nghe không ra chữ?",
+   "noiDung": "Phần lớn người học tiếng Anh bỏ cuộc giữa chừng vì lý do rất thật: mở sách PDF một nơi, bật file MP3 một nẻo, tra từ điển lại mở thêm tab khác — chỉ riêng việc tìm đúng trang và đúng file nghe đã mất hết hứng thú. **Auto English V3** gom trọn sách, âm thanh, video và bài tập gõ phím vào **một giao diện tập trung duy nhất**, bấm bài nào là nhảy đúng trang sách và phát đúng file audio của bài đó."
+  },
+  {
+   "maApp": "auto-english",
+   "thuTu": 2,
+   "tieuDe": "Ba lộ trình độc lập — Học song song không bị rối",
+   "noiDung": "Ứng dụng chia rõ 3 lộ trình chuyên biệt để bạn học song song mỗi ngày:\n• **Lộ trình Viết (2 cấp độ):** Đi từ dựng câu đơn nền tảng đến câu phức nâng cao, có câu mẫu song ngữ và bài luyện gõ lại để nhớ cấu trúc.\n• **Lộ trình 4 Kỹ năng:** Kết hợp Nghe – Nói – Đọc – Viết theo từng ngày học, đi từ khởi động đến tăng tốc luyện đề.\n• **Từ vựng qua Video:** 50 bài học ngắn giúp nạp từ vựng nhanh qua âm thanh tương tự và hình ảnh liên tưởng."
+  },
+  {
+   "maApp": "auto-english",
+   "thuTu": 3,
+   "tieuDe": "Nghe chép chính tả & Mở trang sách WebP không bao giờ lệch",
+   "noiDung": "Ở bài luyện nghe (Dictation), app phát từng đoạn ngắn với tốc độ tuỳ chỉnh `0.75x – 1.5x`, bạn gõ lại câu nghe được và hệ thống **chấm điểm, soi lỗi sai từng từ ngay lập tức**. Với phần sách đi kèm, Auto English V3 tự động xử lý độ lệch trang bìa riêng của từng đầu sách (nhờ bảng bù lệch trang theo khoảng) nên bấm \"Mở trang\" luôn ra đúng trang bài học ở dạng ảnh WebP sắc nét."
+  },
+  {
+   "maApp": "auto-english",
+   "thuTu": 4,
+   "tieuDe": "Audio tốc độ cao trên Cloudflare R2 & Đồng bộ tiến độ 15 giây",
+   "noiDung": "Để chạy mượt trên cả điện thoại 4G mà không tốn bộ nhớ máy, toàn bộ kho Audio bài học và kho phát âm TTS được phát trực tiếp từ **Cloudflare R2** với tốc độ phản hồi cực nhanh. Tiến độ từng lộ trình được tự động lưu lên đám mây sau **15 giây** không thao tác — sáng học trên máy tính ở văn phòng, tối mở điện thoại học tiếp đúng câu đang làm dở."
+  },
+  {
+   "maApp": "auto-english",
+   "thuTu": 5,
+   "tieuDe": "Học thử trực tiếp 3 bài đầu mỗi lộ trình ngay trên web",
+   "noiDung": "Bạn không cần cài đặt hay đăng ký phức tạp để kiểm chứng chất lượng. Phiên bản web tại `rdnewlab-english.web.app` mở sẵn **3 bài đầu tiên của mỗi lộ trình** để bạn tự trải nghiệm đọc sách, nghe audio R2, chép chính tả và xem bài giảng video trước khi quyết định đăng ký tài khoản học trọn bộ."
   }
  ]
 };
