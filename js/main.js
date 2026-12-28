@@ -245,7 +245,6 @@ function ganHieuUngHien() {
    Điện thoại và người chọn "giảm chuyển động" hoàn toàn không bị ảnh hưởng. */
 function ganHieuUngChuot() {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   // 1. Vầng sáng bám chuột — vẽ bằng transform nên không tốn sức máy
   const vang = document.createElement('div');
@@ -315,7 +314,6 @@ function ganHieuUngChuot() {
    Ô nào không có số thì để yên. Máy đặt "giảm chuyển động" thì bỏ qua hẳn. */
 function ganDemSo() {
   if (!('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const quanSat = new IntersectionObserver((cac, ob) => {
     cac.forEach(m => {
@@ -541,7 +539,6 @@ function ganDocThemNds() {
 function ganChumIcon() {
   const vong = document.getElementById('chum-vong');
   if (!vong) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   /* V5.1: vòng quay chạy trên CẢ điện thoại (trước chỉ máy tính). Cuộn khỏi đầu
      trang thì tạm dừng vòng quay + dải app mở rộng — máy không tốn sức vẽ thứ

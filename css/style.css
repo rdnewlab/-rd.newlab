@@ -748,9 +748,7 @@ h1, h2, h3 {
   .the-ho-so { transition: transform .25s var(--do-mo); will-change: transform; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #vang-sang { display: none; }
-}
+/* Giữ vầng sáng theo chuột luôn hoạt động trên máy tính có chuột thật */
 
 /* ═══════════ 12. LIÊN HỆ ═══════════ */
 .lien-he__luoi {
@@ -1080,10 +1078,7 @@ mark.noi-bat {
 @media (hover: none) {
   .the-ud[data-nghieng] { transform: none !important; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .the-ud[data-nghieng] { transform: none !important; transition: none; }
-  .the-ud__icon { transition: none; }
-}
+/* Giữ hiệu ứng nghiêng 3D trên máy tính có chuột thật */
 
 /* ── Icon trong tiêu đề bài viết ── */
 .bai-viet__dau h1 { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
@@ -1273,10 +1268,7 @@ mark.noi-bat {
 
 .chum__ghi { font-size: var(--fs-nhan); color: var(--chu-3); text-align: center; }
 
-@media (prefers-reduced-motion: reduce) {
-  .chum__vong--song .chum__hop { animation: none; }
-  .chum__o { transition: none; }
-}
+/* Giữ chùm icon xoay & nổi trên Hero */
 @media (max-width: 880px) {
   .chum__vong { max-width: 330px; }
   .chum__o--giua .chum__hop { width: 74px; height: 74px; border-radius: 20px; padding: 9px; }
@@ -2096,10 +2088,7 @@ button.nut--chinh { background-color: var(--nhan-1); }
   .chum-dai__khung:hover .chum-dai__ray { animation-play-state: paused; }
   .chum-dai__o:hover { border-color: var(--v5-2, #8B5CF6); background: var(--nen-3); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .chum-dai__ray { animation: none; }
-  .chum-dai__khung { overflow-x: auto; }
-}
+/* Giữ dải Hỗ trợ & mở rộng chạy lăn liên tục */
 
 /* ── 4. Khu ứng dụng: "Ứng dụng chính" + "Hỗ trợ & mở rộng" ── */
 .the-ud__nhom {                                     /* nhãn nhóm nhỏ, góc trên phải ảnh bìa */
