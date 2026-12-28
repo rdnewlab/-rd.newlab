@@ -2752,3 +2752,21 @@ a, button { -webkit-tap-highlight-color: transparent; }
     max-width: 130px; opacity: 1;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   V7.0 — CHUẨN ANTHROPIC FRONTEND-DESIGN & VERCEL GUIDELINES
+   • Vá chòi chữ pill cộng đồng trên 360px
+   • Focus-visible chuẩn bàn phím · Tinh gọn khoảng thở đầu mục phụ
+   ═══════════════════════════════════════════════════════════════ */
+.ud-bc__nut:focus-visible,
+.ud-bc__dot:focus-visible,
+.nut-loc:focus-visible,
+.dh-link:focus-visible {
+  outline: 2px solid var(--nhan-1); outline-offset: 3px;
+}
+.muc__dau { margin-bottom: 2.2rem; }
+@media (max-width: 640px) {
+  .hero-cd { flex-wrap: wrap; max-width: 100%; gap: .45rem .6rem; padding: .55rem .85rem; }
+  .hero-cd__ds { flex-wrap: wrap; max-width: 100%; }
+  .hero-cd__xem { margin-left: auto; font-size: .82rem; white-space: nowrap; }
+}

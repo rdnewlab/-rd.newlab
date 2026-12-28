@@ -829,6 +829,10 @@ function ganBangChuyenUngDung() {
 
       if (nutL) nutL.onclick = () => cuon(-1);
       if (nutT) nutT.onclick = () => cuon(1);
+      bc.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft')  { e.preventDefault(); cuon(-1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); cuon(1); }
+      });
 
       const nhip = Number(bc.dataset.tuChay) || 4500;
       const timer = setInterval(() => {

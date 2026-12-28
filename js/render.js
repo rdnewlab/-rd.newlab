@@ -355,23 +355,25 @@ function theUngDungGon(u) {
     </article>`;
 }
 
-function theUngDung(u) {
+function theUngDung(u, idx) {
     // Thẻ chỉ nhá 3 điểm — đủ mồi, bản đủ 4 điểm nằm trong bài viết
     const diem = tachDanh(u.diemChinh).slice(0, 3)
       .map(d => `<li>${dinhDang(d)}</li>`).join('');
     const anh = locLink(u.anh);
+    const uuTien = typeof idx === 'number' && idx < 3;
+    const thuocTinhTai = uuTien ? 'fetchpriority="high"' : 'loading="lazy"';
     /* Biểu tượng to LUÔN nằm sẵn phía sau ảnh bìa. Ảnh bìa tải được thì nó che đi;
        ảnh hỏng (đường dẫn cũ, file đã xoá) thì ảnh tự gỡ mình ra, để lộ biểu tượng.
        Nhờ vậy không bao giờ còn cảnh ô ảnh vỡ hiện chữ "Ảnh giới thiệu ...". */
     const khoiAnh =
       `<span class="the-ud__ico-lon" aria-hidden="true">${locHtml(u.icon)}</span>` +
-      (anh ? `<img src="${anh}" alt="Ảnh giới thiệu ${locHtml(u.ten)}" loading="lazy"
+      (anh ? `<img src="${anh}" alt="Ảnh giới thiệu ${locHtml(u.ten)}" ${thuocTinhTai}
                    decoding="async" onerror="this.remove()">` : '');
 
     // Icon thật của ứng dụng; app nào chưa có file icon thì rơi về hình vẽ chữ
     const ic = locLink(u.iconAnh);
     const khoiIcon = ic
-      ? `<img class="the-ud__icon" src="${ic}" alt="" loading="lazy" decoding="async"
+      ? `<img class="the-ud__icon" src="${ic}" alt="" ${thuocTinhTai} decoding="async"
               width="52" height="52" onerror="thayIconHong(this, '${locHtml(u.icon)}')">`
       : `<span class="the-ud__icon the-ud__icon--chu" aria-hidden="true">${locHtml(u.icon)}</span>`;
 
