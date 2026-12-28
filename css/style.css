@@ -1572,12 +1572,7 @@ mark.noi-bat {
   .chum__o:hover { z-index: 4; }        /* icon đang rê nổi lên trên các icon khác */
 }
 
-/* Tôn trọng cài đặt "giảm chuyển động": tắt sạch cả ba */
-@media (prefers-reduced-motion: reduce) {
-  .chu-nhan { animation: none; background-size: 100% 100%; }
-  .chum__vong--song::before { animation: none; }
-  .chum__o:hover .chum__hop img { animation: none; }
-}
+/* Giữ chuyển động chữ gradient và icon xoay khi rê chuột */
 
 
 /* =====================================================================
@@ -1625,9 +1620,7 @@ mark.noi-bat {
 .chum__vong--song:hover,
 .chum__vong--song:hover .chum__o { animation-play-state: paused; }
 
-@media (prefers-reduced-motion: reduce) {
-  .chum__vong--song, .chum__vong--song .chum__o { animation: none; }
-}
+/* Giữ chùm icon xoay theo kim đồng hồ quanh Auto RD */
 
 
 /* =====================================================================
