@@ -733,6 +733,8 @@ function ganBangChuyenUngDung() {
           const goc = Array.from(ray.children);
           goc.forEach(el => {
             const banSao = el.cloneNode(true);
+            banSao.classList.remove('cho-hien');
+            banSao.classList.add('hien-ra');
             banSao.setAttribute('aria-hidden', 'true');
             banSao.querySelectorAll('a, button').forEach(a => a.setAttribute('tabindex', '-1'));
             ray.appendChild(banSao);
