@@ -438,7 +438,7 @@ const NOI_DUNG_DU_PHONG = {
    "linkTai": "",
    "chuThichTai": "Học thử trực tiếp trên web (3 bài/lộ trình)",
    "linkVideo": "",
-   "linkMo": "https://rdnewlab-english.web.app"
+   "linkMo": "https://rdnewlab-english.web.app/"
   }
  ],
  "taiLieu": [

@@ -686,7 +686,6 @@ function soNgayQua(v) {
   return (Date.now() - new Date(+m[1], +m[2] - 1, +m[3]).getTime()) / 864e5;
 }
 
-let _moRongVideo = false;
 function veVideo(vd) {
   vd = vd || {};
   const kenh = locLink(vd.kenh);
@@ -695,10 +694,10 @@ function veVideo(vd) {
   if (kenh) { nutKenh.href = kenh; nutKenh.classList.remove('an'); }
   else { nutKenh.classList.add('an'); }
 
-  // V7.1: mặc định hiện đúng 2 hàng = 8 video (4×2) cho cân đối; >8 video có nút Xem thêm / Thu gọn
+  // V7.2: hiển thị gọn đúng 2 hàng = 8 video (4×2) cân đối; xem đủ bấm "Xem tất cả trên YouTube"
   const tatCa = Array.isArray(vd.ds) ? vd.ds.filter(v => String(v.id || '').replace(/[^\w-]/g, '')) : [];
   const GIOI_HAN = 8;
-  const ds = _moRongVideo ? tatCa : tatCa.slice(0, GIOI_HAN);
+  const ds = tatCa.slice(0, GIOI_HAN);
   $('#luoi-video').innerHTML = ds.map(v => {
     const id = String(v.id || '').replace(/[^\w-]/g, '');
     const chuNgay = ngayVN(v.ngay);
@@ -716,26 +715,9 @@ function veVideo(vd) {
     </a>`;
   }).join('');
 
-  // Nút Xem thêm / Thu gọn video (nếu > 8 video)
-  let oNut = document.getElementById('video-xem-them-wrap');
-  if (!oNut && $('#luoi-video')) {
-    oNut = document.createElement('div');
-    oNut.id = 'video-xem-them-wrap';
-    oNut.className = 'video-them';
-    $('#luoi-video').insertAdjacentElement('afterend', oNut);
-  }
-  if (oNut) {
-    if (tatCa.length > GIOI_HAN) {
-      const conLai = tatCa.length - GIOI_HAN;
-      oNut.innerHTML = `<button type="button" class="nut nut--vien" id="nut-xem-them-video">${_moRongVideo ? 'Thu gọn về 2 hàng' : `Xem thêm ${conLai} video`}</button>`;
-      oNut.classList.remove('an');
-      const nut = document.getElementById('nut-xem-them-video');
-      if (nut) nut.onclick = () => { _moRongVideo = !_moRongVideo; veVideo(vd); };
-    } else {
-      oNut.innerHTML = '';
-      oNut.classList.add('an');
-    }
-  }
+  // Dọn nút "Xem thêm video" cũ nếu còn trong DOM
+  const oNutCu = document.getElementById('video-xem-them-wrap');
+  if (oNutCu) oNutCu.remove();
 
   $('#video-trong').classList.toggle('an', tatCa.length > 0);
 }
