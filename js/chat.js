@@ -209,7 +209,13 @@
     themTin('nguoi', hoi);
     lichSu.push({ vaiTro: 'nguoi', chu: hoi });
     luuLS();
+    // [SỬA 31/12/2026] Cắt phiên gõ tiếng Việt (IME/Telex trên macOS) trước khi xoá ô nhập → không bao giờ sót từ cuối ("bạn")
+    try { oNhap.blur(); } catch (e) {}
     oNhap.value = ''; tuDongCao();
+    setTimeout(function () {
+      oNhap.value = ''; tuDongCao();
+      try { oNhap.focus(); } catch (e) {}
+    }, 20);
 
     var cho = themTin('bot', '…', true);
     var daNhanChu = false;
@@ -264,7 +270,14 @@
     formNhap.addEventListener('submit', function (e) { e.preventDefault(); gui(oNhap.value); });
     oNhap.addEventListener('input', tuDongCao);
     oNhap.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); gui(oNhap.value); }
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (e.isComposing || e.keyCode === 229) {
+          setTimeout(function () { gui(oNhap.value); }, 0);
+        } else {
+          gui(oNhap.value);
+        }
+      }
     });
   }
 
