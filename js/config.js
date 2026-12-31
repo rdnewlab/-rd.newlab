@@ -23,6 +23,12 @@ const CONFIG = {
      Chỉ điền nếu anh muốn giữ nguyên script gửi mail cũ đang chạy.     */
   FORM_API_URL: '',
 
+  /* --- 2b. [THÊM MỚI 31/12/2026] Cổng AI Streaming (Cloudflare Worker)
+     Để TRỐNG "" → chatbot dùng Apps Script như cũ (an toàn 100%).
+     Dán link https://<ten>.workers.dev/chat sau khi triển khai Worker
+     → chữ chạy ra sau ~0,8 giây như ChatGPT; lỗi tự rơi về Apps Script. */
+  AI_WORKER_URL: 'https://rdnewlab-ai-chat.rd-newlab.workers.dev/chat',
+
   /* --- 3. Thống kê truy cập ----------------------------------------
      true  = đếm lượt xem trang, lượt đọc bài, lượt bấm tải (ẩn danh)
      false = tắt hoàn toàn, không gửi gì về Google
