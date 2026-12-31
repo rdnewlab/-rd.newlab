@@ -1,7 +1,9 @@
 /* ═══════════════════════════════════════════════════════════════
-   CHAT.JS — Khung trò chuyện với trợ lý AI (Gemini qua Apps Script)
-   • Mở bằng nút 💬 trong cụm nút nổi (render.js thêm khi CaiDat.botBat bật).
+   CHAT.JS — Khung trò chuyện với trợ lý AI (Streaming Worker + Apps Script dự phòng)
+   • Mở bằng nút 💬 trong cụm nút nổi.
    • Lưu lịch sử NGAY TRONG MÁY khách (localStorage) — KHÔNG thu thập tên/SĐT.
+   • [NÂNG CẤP 31/12/2026] Hiển thị **in đậm** + biến link Zalo / Dùng thử / Video
+     thành nút bấm được (100% chống XSS), thêm nút gợi ý nhanh, hỗ trợ Streaming.
    • Mọi lỗi nuốt lặng lẽ: hỏng thì mời khách nhắn Zalo, web không vỡ.
    ═══════════════════════════════════════════════════════════════ */
 (function () {
@@ -12,6 +14,13 @@
   var khung, than, oNhap, formNhap, luuY, tenBot;
   var lichSu = [];                   // [{vaiTro:'nguoi'|'bot', chu:'...'}]
   var daChao = false, dangGui = false;
+
+  var GOI_Y_NHANH = [
+    'Tư vấn phần mềm cho nhà máy',
+    'Cho mình link các bản dùng thử',
+    'Đặt viết phần mềm theo yêu cầu',
+    'Tư vấn phần mềm quản lý gia đình'
+  ];
 
   function $(id) { return document.getElementById(id); }
   function cd() { try { return (DU_LIEU && DU_LIEU.caiDat) || {}; } catch (e) { return {}; } }
@@ -24,13 +33,62 @@
     try { localStorage.setItem(KHOA_LS, JSON.stringify(lichSu.slice(-TRAN_TIN))); } catch (e) {}
   }
 
-  /* Bỏ dấu **, * và markdown cho câu trả lời bot đọc gọn (đề phòng bot lỡ dùng). */
+  /* Chuẩn hoá gạch đầu dòng, giữ **in đậm** để veNoiDungBot dựng HTML an toàn. */
   function lamSach(s) {
     s = String(s || '');
-    s = s.replace(/\*\*/g, '');
     s = s.replace(/^[ \t]*[\*\-]\s+/gm, '• ');
-    s = s.replace(/\*/g, '');
+    s = s.replace(/^#{1,6}\s+/gm, '');
     return s.trim();
+  }
+
+  function thoatHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* Dựng nội dung tin nhắn bot: 100% thoát HTML trước chống XSS, sau đó mới biến
+     **chữ đậm** thành <strong> và link [nhãn](https://...) hoặc https://... thành nút bấm thân thiện. */
+  function taoNutLink(u, nhanGoiY) {
+    var nhan = '', loai = 'chat-link-inline';
+    if (/zalo\.me\//i.test(u)) {
+      nhan = '💬 Nhắn Zalo ngay'; loai = 'chat-link-btn chat-link-btn--zalo';
+    } else if (/youtu\.be\/|youtube\.com\//i.test(u)) {
+      nhan = nhanGoiY ? ('▶ ' + nhanGoiY) : '▶ Xem video hướng dẫn'; loai = 'chat-link-btn chat-link-btn--yt';
+    } else if (/rdnewlab-[a-z0-9-]+\.web\.app/i.test(u)) {
+      nhan = nhanGoiY ? ('🚀 ' + nhanGoiY) : '🚀 Mở bản dùng thử'; loai = 'chat-link-btn chat-link-btn--app';
+    } else if (/drive\.google\.com/i.test(u)) {
+      nhan = nhanGoiY ? ('📂 ' + nhanGoiY) : '📂 Mở tài liệu / tải về'; loai = 'chat-link-btn';
+    } else {
+      nhan = nhanGoiY || u.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+      if (nhan.length > 42) nhan = nhan.slice(0, 40) + '…';
+    }
+    return '<a href="' + u + '" target="_blank" rel="noopener noreferrer" class="' + loai + '">' + nhan + '</a>';
+  }
+
+  function dinhDangBotHtml(chu) {
+    var s = thoatHtml(lamSach(chu));
+    // 1) In đậm **...**
+    s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+    // Bỏ dấu * lẻ còn sót nếu có
+    s = s.replace(/\*/g, '');
+    // 2) Link dạng Markdown [nhãn](https://...) → giữ chỗ tạm trước khi quét URL trần
+    var datCho = [];
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s<>"')]+)\)/g, function (_, nhan, url) {
+      var u = url.replace(/[.,;:!?)]+$/, '');
+      var idx = datCho.length;
+      datCho.push(taoNutLink(u, nhan.trim()));
+      return '@@LINK_' + idx + '@@';
+    });
+    // 3) Biến link trần https://... thành nút bấm hoặc link gọn mở tab mới
+    s = s.replace(/(https?:\/\/[^\s<>"')\].,;!?]+(?:[.,;!?][^\s<>"')\].,;!?]+)*)/g, function (url) {
+      var u = url.replace(/[.,;:!?)]+$/, '');
+      var duoi = url.slice(u.length);
+      return taoNutLink(u, '') + duoi;
+    });
+    // 4) Trả lại các link Markdown đã chuyển thành nút bấm
+    s = s.replace(/@@LINK_(\d+)@@/g, function (_, i) { return datCho[Number(i)] || ''; });
+    return s;
   }
 
   /* ---------- vẽ một dòng tin ---------- */
@@ -40,26 +98,59 @@
     if (dangCho) {
       // "đang gõ" — ba chấm nhún cho cảm giác bot đang soạn
       d.innerHTML = '<span class="chat-cham"></span><span class="chat-cham"></span><span class="chat-cham"></span>';
+    } else if (vaiTro === 'bot') {
+      d.innerHTML = dinhDangBotHtml(chu);
     } else {
-      d.textContent = (vaiTro === 'bot') ? lamSach(chu) : chu;   // textContent = an toàn
+      d.textContent = chu;   // tin của khách luôn textContent = an toàn tuyệt đối
     }
     than.appendChild(d);
     than.scrollTop = than.scrollHeight;
     return d;
   }
-  /* Đổi bong bóng "đang gõ" thành câu trả lời thật (gõ dần cho mượt). */
-  function datTraLoi(el, chu) {
+
+  /* Dải nút gợi ý nhanh khi khách vừa mở chat (1 chạm gửi ngay). */
+  function xoaGoiY() {
+    var g = than && than.querySelector('.chat-goi-y');
+    if (g) g.remove();
+  }
+  function themGoiY() {
+    xoaGoiY();
+    var hop = document.createElement('div');
+    hop.className = 'chat-goi-y';
+    GOI_Y_NHANH.forEach(function (cau) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chat-chip';
+      b.textContent = cau;
+      b.addEventListener('click', function () { gui(cau); });
+      hop.appendChild(b);
+    });
+    than.appendChild(hop);
+    than.scrollTop = than.scrollHeight;
+  }
+
+  /* Đổi bong bóng "đang gõ" thành câu trả lời thật (gõ dần khi không stream; hiển thị ngay nếu đã stream). */
+  function datTraLoi(el, chu, daStream) {
     el.classList.remove('chat-tin--cho');
+    if (daStream) {
+      el.innerHTML = dinhDangBotHtml(chu);
+      than.scrollTop = than.scrollHeight;
+      return;
+    }
     el.innerHTML = '';
     var full = lamSach(chu), i = 0;
-    // Gõ xong trong ~0,35 giây bất kể câu dài ngắn: vẫn thấy chữ chạy ra cho
-    // mượt, nhưng không bắt khách ngồi chờ thêm cả giây sau khi bot đã trả lời.
+    // Gõ xong trong ~0,35 giây bất kể câu dài ngắn, xong thì áp định dạng nút bấm + in đậm
     var buoc = Math.max(1, Math.ceil(full.length / 24));
     (function go() {
       i = Math.min(full.length, i + buoc);
-      el.textContent = full.slice(0, i);
-      than.scrollTop = than.scrollHeight;
-      if (i < full.length) setTimeout(go, 14);
+      if (i < full.length) {
+        el.textContent = full.slice(0, i).replace(/\*\*/g, '');
+        than.scrollTop = than.scrollHeight;
+        setTimeout(go, 14);
+      } else {
+        el.innerHTML = dinhDangBotHtml(chu);
+        than.scrollTop = than.scrollHeight;
+      }
     })();
   }
 
@@ -68,27 +159,29 @@
     if (daChao) return;
     daChao = true;
     var c = cd();
-    tenBot.textContent = 'Trợ lý ' + (locHtml ? locHtml(c.hieuChu || 'rd.newlab') : 'rd.newlab');
+    tenBot.textContent = 'Trợ lý ' + (typeof locHtml === 'function' ? locHtml(c.hieuChu || 'rd.newlab') : 'rd.newlab');
     luuY.textContent = c.botLuuY || 'Câu trả lời do AI tạo, có thể chưa chính xác — chi tiết vui lòng nhắn Zalo.';
     lichSu = docLS();
     if (lichSu.length) {
       than.innerHTML = '';
       lichSu.forEach(function (t) { themTin(t.vaiTro, t.chu); });
     } else {
-      themTin('bot', c.botLoiChao || 'Chào anh/chị 👋 Mình có thể giúp gì ạ?');
+      themTin('bot', c.botLoiChao || 'Chào anh/chị 👋 Mình có thể giúp gì về phần mềm hoặc quy trình nhà máy ạ?');
+      themGoiY();
     }
   }
-  /* [THÊM MỚI 06/10/2026] ĐÁNH THỨC MÁY CHỦ khi khách vừa mở khung chat (mỗi lần tải trang chỉ 1 lần).
-     Máy chủ Google "ngủ" khi vắng khách; lần gọi đầu phải khởi động + đọc Sheet. Gửi trước một lệnh nhẹ
-     trong lúc khách còn đang gõ → tới khi bấm gửi, máy chủ đã sẵn sàng, trả lời nhanh hơn vài giây. */
+  /* ĐÁNH THỨC MÁY CHỦ khi khách vừa mở khung chat (mỗi lần tải trang chỉ 1 lần). */
   var daDanhThuc = false;
   function danhThuc() {
     if (daDanhThuc) return;
     daDanhThuc = true;
     try {
+      if (CONFIG.AI_WORKER_URL) {
+        fetch(String(CONFIG.AI_WORKER_URL).replace(/\/chat\/?$/, '/health')).catch(function () {});
+      }
       if (!CONFIG.URL_FORM) return;
       var f = new URLSearchParams(); f.append('action', 'khoi');
-      fetch(CONFIG.URL_FORM, { method: 'POST', body: f }).catch(function () {});   // lỗi thì thôi, không ảnh hưởng chat
+      fetch(CONFIG.URL_FORM, { method: 'POST', body: f }).catch(function () {});
     } catch (e) {}
   }
   function moChat() {
@@ -112,31 +205,39 @@
     if (!hoi) return;
 
     dangGui = true;
+    xoaGoiY();
     themTin('nguoi', hoi);
     lichSu.push({ vaiTro: 'nguoi', chu: hoi });
     luuLS();
     oNhap.value = ''; tuDongCao();
 
     var cho = themTin('bot', '…', true);
-    // [THÊM MỚI 06/10/2026] Chờ lâu thì báo khách biết bot vẫn đang làm (đỡ tưởng web treo)
+    var daNhanChu = false;
     var nhacCho = setTimeout(function () {
-      if (!cho.classList.contains('chat-tin--cho')) return;
+      if (daNhanChu || !cho.classList.contains('chat-tin--cho')) return;
       var g = document.createElement('span'); g.className = 'chat-cho-chu';
       g.textContent = ' Mình đang tra tài liệu, chờ chút nhé…';
       cho.appendChild(g); than.scrollTop = than.scrollHeight;
     }, 6000);
 
     try {
-      var kq = await guiChat(hoi, lichSu);
+      var goiHam = (typeof guiChatStream === 'function') ? guiChatStream : guiChat;
+      var kq = await goiHam(hoi, lichSu, function (chuDangChay) {
+        daNhanChu = true;
+        clearTimeout(nhacCho);
+        cho.classList.remove('chat-tin--cho');
+        cho.innerHTML = dinhDangBotHtml(chuDangChay);
+        than.scrollTop = than.scrollHeight;
+      });
       clearTimeout(nhacCho);
       var traLoi = (kq && (kq.traLoi || kq.message)) ||
         'Xin lỗi, mình chưa trả lời được lúc này. Anh/chị nhắn Zalo giúp mình nhé.';
-      datTraLoi(cho, traLoi);
+      datTraLoi(cho, traLoi, !!(kq && kq.daStream));
       lichSu.push({ vaiTro: 'bot', chu: traLoi });
       luuLS();
     } catch (e) {
       clearTimeout(nhacCho);
-      datTraLoi(cho, 'Mình đang bận một chút. Anh/chị vui lòng nhắn Zalo để được trả lời nhanh nhé.');
+      datTraLoi(cho, 'Mình đang bận một chút. Anh/chị vui lòng nhắn Zalo để được trả lời nhanh nhé.', false);
     } finally {
       dangGui = false;
       than.scrollTop = than.scrollHeight;
@@ -149,11 +250,9 @@
     formNhap = $('chat-form'); luuY = $('chat-luuy'); tenBot = $('chat-ten');
     if (!khung || !than) return;
 
-    // Mở: nút 💬 do render.js vẽ lại nhiều lần → bắt bằng uỷ quyền trên document
     document.addEventListener('click', function (e) {
       if (e.target.closest && e.target.closest('.mo-chat')) { e.preventDefault(); moChat(); }
     });
-    // [THÊM MỚI 06/10/2026] Rê chuột / chạm vào nút 💬 là đánh thức máy chủ luôn — sớm hơn lúc bấm mở thêm 1–2 giây
     document.addEventListener('pointerover', function (e) {
       if (e.target.closest && e.target.closest('.mo-chat')) danhThuc();
     }, { passive: true });
