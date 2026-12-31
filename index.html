@@ -796,6 +796,18 @@ svg { display: block; flex-shrink: 0; }
 .chat__nhap textarea { flex: 1; resize: none; border-radius: 12px; min-height: 42px; padding: 10px 12px; border: 1px solid var(--border-hi); background: #101B32; color: var(--text-1); font: inherit; font-size: 16px; line-height: 1.3; outline: none; max-height: 96px; }
 :root[data-theme="light"] .chat__nhap textarea { background: #F1F5F9; }
 .chat__gui { width: 42px; height: 42px; border-radius: 12px; background: var(--grad-ai); color: #fff; display: grid; place-items: center; flex-shrink: 0; }
+.chat-tin--bot strong { font-weight: 700; color: var(--text-1); }
+.chat-link-inline { color: var(--cyan); text-decoration: underline; word-break: break-all; }
+.chat-link-btn { display: inline-flex; align-items: center; gap: 5px; margin: 5px 4px 2px 0; padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; text-decoration: none; color: #fff; background: linear-gradient(135deg, #2563EB, #7C3AED); box-shadow: 0 4px 12px -4px rgba(37,99,235,.55); transition: transform .15s ease, opacity .15s ease; }
+.chat-link-btn:hover { transform: translateY(-1px); opacity: .94; }
+.chat-link-btn--zalo { background: linear-gradient(135deg, #0068FF, #00A4FF); }
+.chat-link-btn--yt { background: linear-gradient(135deg, #DC2626, #EF4444); }
+.chat-link-btn--app { background: linear-gradient(135deg, #059669, #0D9488); }
+.chat-goi-y { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.chat-chip { padding: 7px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 500; text-align: left; color: var(--text-1); background: rgba(56,189,248,.12); border: 1px solid rgba(56,189,248,.35); cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+.chat-chip:hover { background: rgba(56,189,248,.24); border-color: var(--cyan); }
+:root[data-theme="light"] .chat-chip { background: #EFF6FF; border-color: #BFDBFE; color: #1E3A8A; }
+:root[data-theme="light"] .chat-chip:hover { background: #DBEAFE; }
 
 @media (max-width: 640px) {
   .deck { padding: 34px 0 28px; min-height: auto; }
@@ -1243,12 +1255,12 @@ svg { display: block; flex-shrink: 0; }
   </form>
 </div>
 
-<script src="js/config.js?v=6.0"></script>
+<script src="js/config.js?v=6.2"></script>
 <script src="js/fallback.js?v=6.3"></script>
 <script src="js/thongke.js?v=5.7"></script>
-<script src="js/api.js?v=6.1"></script>
+<script src="js/api.js?v=6.2"></script>
 <script src="js/linkweb.js?v=6.0"></script>
-<script src="js/chat.js?v=5.8"></script>
+<script src="js/chat.js?v=6.3"></script>
 
 <script>
 (function () {
