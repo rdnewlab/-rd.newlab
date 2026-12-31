@@ -13,6 +13,7 @@
   var TRAN_TIN = 40;                 // giữ tối đa 40 tin gần nhất trong máy khách
   var khung, than, oNhap, formNhap, luuY, tenBot;
   var lichSu = [];                   // [{vaiTro:'nguoi'|'bot', chu:'...'}]
+  var capChuaGui = [];               // [THÊM MỚI 31/12/2026] các cặp {hoi, dap} mới chưa gửi tổng hợp email
   var daChao = false, dangGui = false;
 
   var GOI_Y_NHANH = [
@@ -191,9 +192,29 @@
     document.body.classList.add('chat-mo');
     setTimeout(function () { try { oNhap.focus(); } catch (e) {} }, 60);
   }
+  /* [THÊM MỚI 31/12/2026] Tự động gửi tổng hợp các cặp Hỏi–Đáp MỚI về máy chủ (đóng khung gửi Email + lưu NhatKyChat)
+     khi khách đóng khung chat hoặc rời trang. Dùng sendBeacon/keepalive nên không chặn thao tác, không gửi trùng. */
+  function guiTongHopChat() {
+    if (!capChuaGui.length) return;
+    if (typeof CONFIG === 'undefined' || !CONFIG.URL_FORM) return;
+    var goi = capChuaGui.splice(0, capChuaGui.length);
+    try {
+      var f = new URLSearchParams();
+      f.append('action', 'mailchat');
+      f.append('ds', JSON.stringify(goi));
+      f.append('nguon', location.hostname || 'rdnewlab.web.app');
+      f.append('thietBi', window.matchMedia('(max-width: 760px)').matches ? 'dien-thoai' : 'may-tinh');
+      try { f.append('khach', ThongKe.maKhach()); } catch (e) {}
+      var blob = new Blob([f.toString()], { type: 'application/x-www-form-urlencoded;charset=UTF-8' });
+      if (navigator.sendBeacon && navigator.sendBeacon(CONFIG.URL_FORM, blob)) return;
+      fetch(CONFIG.URL_FORM, { method: 'POST', body: f, keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+
   function dongChat() {
     khung.classList.add('an');
     document.body.classList.remove('chat-mo');
+    guiTongHopChat();
   }
 
   /* ---------- gửi câu hỏi ---------- */
@@ -240,6 +261,7 @@
         'Xin lỗi, mình chưa trả lời được lúc này. Anh/chị nhắn Zalo giúp mình nhé.';
       datTraLoi(cho, traLoi, !!(kq && kq.daStream));
       lichSu.push({ vaiTro: 'bot', chu: traLoi });
+      capChuaGui.push({ hoi: hoi, dap: traLoi });
       luuLS();
     } catch (e) {
       clearTimeout(nhacCho);
@@ -265,6 +287,11 @@
     $('chat-dong').addEventListener('click', dongChat);
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !khung.classList.contains('an')) dongChat();
+    });
+    // Khách tắt tab / chuyển sang app khác trên điện thoại → tự gửi tổng hợp chat mới
+    window.addEventListener('pagehide', guiTongHopChat);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') guiTongHopChat();
     });
 
     formNhap.addEventListener('submit', function (e) { e.preventDefault(); gui(oNhap.value); });
