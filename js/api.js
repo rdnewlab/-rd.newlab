@@ -334,3 +334,65 @@ async function guiChat(cauHoi, lichSu) {
     clearTimeout(dongHo);
   }
 }
+
+/* ---------- [THÊM MỚI 31/12/2026] Gửi câu hỏi AI chế độ STREAMING (Cloudflare Worker) ----------
+   • Có CONFIG.AI_WORKER_URL → gọi Worker nhận SSE từng chữ (onChunk), chữ hiện ra sau ~0,8 giây.
+   • Worker chưa cấu hình HOẶC lỗi mạng / timeout → tự động rơi về guiChat() (Apps Script), KHÔNG bao giờ chết chat.
+   • Trả { status:'success', traLoi, daStream: true|false }. */
+async function guiChatStream(cauHoi, lichSu, onChunk) {
+  const urlW = (typeof CONFIG !== 'undefined' && CONFIG.AI_WORKER_URL) ? String(CONFIG.AI_WORKER_URL).trim() : '';
+  if (!urlW) {
+    const kq = await guiChat(cauHoi, lichSu);
+    return Object.assign({ daStream: false }, kq);
+  }
+
+  const hen = new AbortController();
+  const dongHo = setTimeout(() => hen.abort(), 35000);
+  try {
+    let maKhach = '';
+    try { maKhach = ThongKe.maKhach(); } catch (e) {}
+    const res = await fetch(urlW, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        hoi: String(cauHoi || '').slice(0, 1000),
+        lichSu: (lichSu || []).slice(-6),
+        khach: maKhach
+      }),
+      signal: hen.signal
+    });
+    if (!res.ok || !res.body) throw new Error('Worker HTTP ' + res.status);
+
+    const reader = res.body.getReader();
+    const dec = new TextDecoder('utf-8');
+    let buf = '', tong = '';
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split('\n');
+      buf = lines.pop() || '';
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line.startsWith('data:')) continue;
+        const raw = line.slice(5).trim();
+        if (!raw || raw === '[DONE]') continue;
+        try {
+          const obj = JSON.parse(raw);
+          if (obj.t) {
+            tong += obj.t;
+            if (typeof onChunk === 'function') onChunk(tong);
+          }
+        } catch (e) {}
+      }
+    }
+    if (!tong.trim()) throw new Error('Worker trả rỗng');
+    return { status: 'success', traLoi: tong.trim(), daStream: true };
+  } catch (loi) {
+    if (typeof CONFIG !== 'undefined' && CONFIG.DEBUG) console.warn('[chat-stream] Rơi về Apps Script:', loi.message);
+    const kq = await guiChat(cauHoi, lichSu);
+    return Object.assign({ daStream: false }, kq);
+  } finally {
+    clearTimeout(dongHo);
+  }
+}
