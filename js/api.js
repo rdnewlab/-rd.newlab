@@ -365,7 +365,7 @@ async function guiChatStream(cauHoi, lichSu, onChunk) {
 
     const reader = res.body.getReader();
     const dec = new TextDecoder('utf-8');
-    let buf = '', tong = '';
+    let buf = '', tong = '', nguon = [];
     while (true) {
       const { value, done } = await reader.read();
       if (done) break;
@@ -382,12 +382,14 @@ async function guiChatStream(cauHoi, lichSu, onChunk) {
           if (obj.t) {
             tong += obj.t;
             if (typeof onChunk === 'function') onChunk(tong);
+          } else if (Array.isArray(obj.sources)) {
+            nguon = obj.sources;
           }
         } catch (e) {}
       }
     }
     if (!tong.trim()) throw new Error('Worker trả rỗng');
-    return { status: 'success', traLoi: tong.trim(), daStream: true };
+    return { status: 'success', traLoi: tong.trim(), sources: nguon, daStream: true };
   } catch (loi) {
     if (typeof CONFIG !== 'undefined' && CONFIG.DEBUG) console.warn('[chat-stream] Rơi về Apps Script:', loi.message);
     const kq = await guiChat(cauHoi, lichSu);
