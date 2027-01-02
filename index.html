@@ -808,6 +808,10 @@ svg { display: block; flex-shrink: 0; }
 .chat-chip:hover { background: rgba(56,189,248,.24); border-color: var(--cyan); }
 :root[data-theme="light"] .chat-chip { background: #EFF6FF; border-color: #BFDBFE; color: #1E3A8A; }
 :root[data-theme="light"] .chat-chip:hover { background: #DBEAFE; }
+.chat-sources { margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--border); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.chat-sources__t { font-size: 0.7rem; color: var(--text-2); width: 100%; }
+.chat-src-link { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; text-decoration: none; color: var(--cyan); background: rgba(56,189,248,.1); border: 1px solid rgba(56,189,248,.28); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-theme="light"] .chat-src-link { color: #1D4ED8; background: #EFF6FF; border-color: #BFDBFE; }
 
 @media (max-width: 640px) {
   .deck { padding: 34px 0 28px; min-height: auto; }
@@ -1258,9 +1262,9 @@ svg { display: block; flex-shrink: 0; }
 <script src="js/config.js?v=6.2"></script>
 <script src="js/fallback.js?v=6.3"></script>
 <script src="js/thongke.js?v=5.7"></script>
-<script src="js/api.js?v=6.2"></script>
+<script src="js/api.js?v=6.3"></script>
 <script src="js/linkweb.js?v=6.0"></script>
-<script src="js/chat.js?v=6.5"></script>
+<script src="js/chat.js?v=6.6"></script>
 
 <script>
 (function () {
